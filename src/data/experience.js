@@ -79,8 +79,10 @@ export const EXPERIENCE = [
       'Visual storytelling for campaigns',
     ],
     previews: [
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/PT%20SINERGI%20AYU%20SEMESTA.png-3t87UutREQp3Q3BMgzR8cM4TFuqQgc.jpeg',
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/AMURA%20BEAUTY.png-gdXEBQtbomHwb55pDmJO6jZEZ0X0fi.jpeg',
+      'https://lh3.googleusercontent.com/d/1AP3HuAeV2n9DWNwGywcAE5DQynZoaIqB=w1400',
+      'https://lh3.googleusercontent.com/d/1sBZUbannFw6DZ8xLK7Z8gFYFLRz8ECoX=w1400',
+      'https://lh3.googleusercontent.com/d/1IwGNzoi5T7SHKik-RjV0_DiNDHrgPvf8=w1400',
+      'https://lh3.googleusercontent.com/d/1mSKU0H_iGnKdnhT8K7GZ0dd9jR-fENup=w1400',
     ],
   },
   {
@@ -117,8 +119,10 @@ export const EXPERIENCE = [
       'Consistent visual identity',
     ],
     previews: [
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/PUSTAKA%20BUMANTARA.png-WuXp4GyhSy8D2flZZljklD8r7wlXdW.jpeg',
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Page%20%284%29.png-U660IAJgpdFbZUtIguWRWprwe6nlmB.jpeg',
+      'https://lh3.googleusercontent.com/d/1EhRKmX3LtkbD1xf2rOKexsxbWUeZFPRh=w1400',
+      'https://lh3.googleusercontent.com/d/1tBE5jvhr6279gdKDKZj5ayZpmO0yJb1D=w1400',
+      'https://lh3.googleusercontent.com/d/16HcYQsp_iG2wQTfko0UjVImS11XKJCeM=w1400',
+      'https://lh3.googleusercontent.com/d/1jq-XPiFDH_KWCwJ66b6ENVldLLGgg5wg=w1400',
     ],
   },
   {

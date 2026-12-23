@@ -188,41 +188,68 @@ export default function ProjectDetailPage() {
             <span className="font-index text-[#858391]">Click any image to inspect full size</span>
           </div>
 
-          <div
-            className={`grid gap-6 md:gap-8 ${
-              project.images.length === 1
-                ? 'grid-cols-1'
-                : project.images.length === 2
-                  ? 'grid-cols-1 md:grid-cols-2'
-                  : 'grid-cols-1 md:grid-cols-2'
-            }`}
-          >
-            {project.images.map((img, i) => (
-              <button
-                key={img.src}
-                type="button"
-                onClick={() =>
-                  openLightbox({
-                    title: project.title,
-                    images: project.images,
-                    index: i,
-                  })
-                }
-                onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
-                onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                className={`group relative overflow-hidden border border-white/12 bg-[#14131A] text-left ${
-                  i === 0 && project.images.length % 2 === 1 ? 'md:col-span-2' : ''
-                }`}
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  className="h-auto w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
-                />
-              </button>
-            ))}
-          </div>
+          {project.images.length >= 6 ? (
+            <div className="columns-1 gap-6 sm:columns-2 md:gap-8 lg:columns-3">
+              {project.images.map((img, i) => (
+                <button
+                  key={`${img.src}-${i}`}
+                  type="button"
+                  onClick={() =>
+                    openLightbox({
+                      title: project.title,
+                      images: project.images,
+                      index: i,
+                    })
+                  }
+                  onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
+                  onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                  className="group relative mb-6 block w-full break-inside-avoid overflow-hidden border border-white/12 bg-[#14131A] text-left md:mb-8"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                    className="h-auto w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
+                  />
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div
+              className={`grid gap-6 md:gap-8 ${
+                project.images.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
+              }`}
+            >
+              {project.images.map((img, i) => {
+                const spanFull = i === 0 && project.images.length > 1 && project.images.length % 2 === 1
+                return (
+                  <button
+                    key={`${img.src}-${i}`}
+                    type="button"
+                    onClick={() =>
+                      openLightbox({
+                        title: project.title,
+                        images: project.images,
+                        index: i,
+                      })
+                    }
+                    onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
+                    onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                    className={`group relative overflow-hidden border border-white/12 bg-[#14131A] text-left ${
+                      spanFull ? 'md:col-span-2' : ''
+                    }`}
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      className="h-auto w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
+                    />
+                  </button>
+                )
+              })}
+            </div>
+          )}
 
           {/* Contextual Previous / Next Project Navigation */}
           <nav

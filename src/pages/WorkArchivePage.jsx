@@ -12,7 +12,7 @@ export default function WorkArchivePage() {
   const { navigateTo, setCursorState } = useTransition()
 
   useEffect(() => {
-    document.title = 'Work Archive (28) — Muhammad Alfan'
+    document.title = `Work Archive (${PROJECTS.length}) — Muhammad Alfan`
   }, [])
 
   const filtered = useMemo(() => {
@@ -44,8 +44,8 @@ export default function WorkArchivePage() {
                 </RevealText>
               </h1>
               <p className="max-w-md text-sm leading-relaxed text-[#ABA9B5] md:text-right">
-                All {PROJECTS.length} works — three full UI/UX case studies and twenty-five visual
-                plates spanning product design, web experiences, campaigns, and brand identity.
+                All {PROJECTS.length} works — five featured brand campaigns, three full UI/UX case
+                studies, and visual plates spanning campaigns, products, and brand identity.
               </p>
             </div>
           </div>
@@ -123,14 +123,22 @@ export default function WorkArchivePage() {
                     })
                   }
                   onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                  className={`group block ${idx % 3 === 1 ? 'lg:mt-8' : ''}`}
+                  className="group block"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden border border-white/10 bg-[#14131A]">
+                  <div
+                    className={`relative aspect-[4/3] overflow-hidden border border-white/10 ${
+                      project.coverFit === 'logo' ? 'bg-white' : 'bg-[#14131A]'
+                    }`}
+                  >
                     <img
                       src={project.cover}
                       alt={`${project.title} preview`}
                       loading={idx < 6 ? 'eager' : 'lazy'}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                      className={`h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 ${
+                        project.coverFit === 'logo'
+                          ? 'object-contain p-2 sm:p-3'
+                          : 'object-cover'
+                      }`}
                     />
                     {project.type === 'case-study' && (
                       <span className="font-index absolute left-3 top-3 bg-[#2824DC] px-2.5 py-1 text-white">
