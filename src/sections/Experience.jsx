@@ -6,12 +6,9 @@ import { RevealText } from '../components/motion/RevealText'
 import { HairlineGrid } from '../components/ui/HairlineGrid'
 
 export function Experience() {
-  const [openId, setOpenId] = useState(EXPERIENCE[0].id)
+  const [activeId, setActiveId] = useState(EXPERIENCE[0].id)
   const { openLightbox, setCursorState } = useTransition()
-
-  const toggle = (id) => {
-    setOpenId((prev) => (prev === id ? null : id))
-  }
+  const active = EXPERIENCE.find((e) => e.id === activeId) || EXPERIENCE[0]
 
   return (
     <section
@@ -22,13 +19,13 @@ export function Experience() {
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
         {/* Heading */}
-        <div className="grid gap-6 border-b border-[var(--line-light)] pb-12 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
+        <div className="grid gap-8 border-b border-[var(--line-light)] pb-12 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
             <p className="font-index flex items-center gap-2 text-[#2824DC]">
               <Plus className="h-3 w-3" strokeWidth={1.75} />
               <span>04 / Work Experience</span>
             </p>
-            <h2 className="type-section mt-4 max-w-2xl font-semibold">
+            <h2 className="type-section mt-4 max-w-xl font-semibold">
               <RevealText>
                 The places where I&apos;ve made an{' '}
                 <span className="font-editorial font-normal text-[#2824DC]">impact.</span>
@@ -36,153 +33,140 @@ export function Experience() {
             </h2>
           </div>
 
-          <p className="font-index text-[var(--on-light-subtle)] md:col-span-4 md:text-right">
-            {String(EXPERIENCE.length).padStart(2, '0')} Roles · Click row to expand
+          <p className="max-w-md text-sm leading-relaxed text-[var(--on-light-muted)] md:col-span-5 md:justify-self-end md:text-right">
+            Select any organization below to inspect my role, responsibilities, and selected visual
+            work produced during that period.
           </p>
         </div>
 
-        {/* Column labels (desktop) */}
-        <div className="hidden grid-cols-12 border-b border-[var(--line-light)] py-4 font-index text-[var(--on-light-subtle)] md:grid">
-          <span className="col-span-1">No.</span>
-          <span className="col-span-4">Organization</span>
-          <span className="col-span-4">Role</span>
-          <span className="col-span-3 text-right">Period</span>
-        </div>
-
-        {/* Open, full-width Swiss editorial hairline accordion */}
-        <div className="divide-y divide-[var(--line-light)] border-b border-[var(--line-light)]">
-          {EXPERIENCE.map((item) => {
-            const isOpen = item.id === openId
-            return (
-              <div
-                key={item.id}
-                className={`transition-colors duration-300 ${
-                  isOpen ? 'bg-[#EFEEE8]/65' : 'bg-transparent hover:bg-[#EFEEE8]/35'
-                }`}
-              >
+        {/* Interactive split: Ledger left, active detail + preview gallery right */}
+        <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* 7-role interactive hairline ledger */}
+          <div className="lg:col-span-6" role="tablist" aria-label="Work experience roles">
+            {EXPERIENCE.map((item) => {
+              const isSelected = item.id === activeId
+              return (
                 <button
+                  key={item.id}
                   type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggle(item.id)}
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveId(item.id)}
                   onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                   onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                  className="grid w-full grid-cols-12 items-center gap-y-2 px-1 py-6 text-left sm:px-3 md:py-7"
+                  className={`group flex w-full items-center justify-between gap-4 border-b border-[var(--line-light)] py-5 text-left transition-colors ${
+                    isSelected ? 'text-[#2824DC]' : 'text-[#17151D] hover:text-[#2824DC]'
+                  }`}
                 >
-                  {/* Index */}
-                  <span
-                    className={`font-index col-span-2 transition-colors md:col-span-1 ${
-                      isOpen ? 'text-[#2824DC]' : 'text-[var(--on-light-subtle)]'
-                    }`}
-                  >
-                    {item.index}
-                  </span>
+                  <div className="flex min-w-0 items-baseline gap-4 sm:gap-6">
+                    <span
+                      className={`font-index shrink-0 ${
+                        isSelected ? 'text-[#2824DC]' : 'text-[var(--on-light-subtle)]'
+                      }`}
+                    >
+                      {item.index}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-xl font-semibold tracking-[-0.025em] sm:text-2xl">
+                        {item.company}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-[var(--on-light-muted)]">
+                        {item.role} · {item.type}
+                      </span>
+                    </div>
+                  </div>
 
-                  {/* Full untruncated company name */}
-                  <span
-                    className={`col-span-8 pr-3 text-xl font-semibold tracking-[-0.03em] transition-colors sm:text-2xl md:col-span-4 md:text-[1.75rem] ${
-                      isOpen ? 'text-[#17151D]' : 'text-[#17151D]'
-                    }`}
-                  >
-                    {item.company}
-                  </span>
-
-                  {/* Role + Type */}
-                  <span className="col-span-10 col-start-3 text-sm text-[var(--on-light-muted)] md:col-span-4 md:col-start-auto md:text-base">
-                    <span className="font-medium text-[#17151D]">{item.role}</span>
-                    <span className="mx-2 text-[var(--line-light-strong)]">/</span>
-                    <span>{item.type}</span>
-                  </span>
-
-                  {/* Period + smooth rotating toggle */}
-                  <div className="col-span-2 row-start-1 flex items-center justify-end gap-4 md:col-span-3 md:row-start-auto">
-                    <span className="font-index hidden text-[var(--on-light-muted)] md:inline">
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span className="font-index hidden text-[var(--on-light-subtle)] sm:inline">
                       {item.period}
                     </span>
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                        isOpen
-                          ? 'rotate-45 border-[#2824DC] bg-[#2824DC] text-white'
-                          : 'border-[var(--line-light-strong)] text-[#17151D]'
+                      className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                        isSelected ? 'scale-100 bg-[#2824DC]' : 'scale-0 bg-transparent group-hover:scale-75 group-hover:bg-[#2824DC]/40'
                       }`}
-                    >
-                      <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    </span>
+                    />
                   </div>
-
-                  {/* Period on mobile */}
-                  <span className="font-index col-span-10 col-start-3 text-[var(--on-light-subtle)] md:hidden">
-                    {item.period}
-                  </span>
                 </button>
+              )
+            })}
+          </div>
 
-                {/* Smoothly expanding editorial detail drawer */}
-                <div className="accordion-panel" data-open={isOpen ? 'true' : 'false'}>
-                  <div>
-                    <div className="grid gap-10 px-1 pb-10 pt-2 sm:px-3 md:grid-cols-12 md:gap-12 md:pb-12">
-                      {/* Left: summary + concise contributions */}
-                      <div className="md:col-span-5 md:col-start-2">
-                        <p className="max-w-lg text-base leading-[1.7] text-[var(--on-light-muted)]">
-                          {item.summary}
-                        </p>
+          {/* Active detail panel */}
+          <div className="lg:col-span-6" role="tabpanel" aria-live="polite">
+            <div className="border border-[var(--line-light)] bg-[#FFFFFF] p-7 sm:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-light)] pb-5">
+                <div>
+                  <span className="font-index text-[#2824DC]">
+                    {active.index} / {active.type}
+                  </span>
+                  <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] text-[#17151D] sm:text-3xl">
+                    {active.company}
+                  </h3>
+                </div>
+                <span className="font-index border border-[var(--line-light)] px-3 py-1.5 text-[var(--on-light-muted)]">
+                  {active.period}
+                </span>
+              </div>
 
-                        <ul className="mt-6 divide-y divide-[var(--line-light)] border-t border-[var(--line-light)]">
-                          {item.highlights.map((point) => (
-                            <li
-                              key={point}
-                              className="flex items-center justify-between py-2.5 text-sm text-[#17151D]"
-                            >
-                              <span>{point}</span>
-                              <span className="h-1 w-1 rounded-full bg-[#2824DC]" />
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+              <p className="mt-6 text-base font-medium text-[#17151D]">{active.role}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--on-light-muted)] sm:text-base">
+                {active.summary}
+              </p>
 
-                      {/* Right: spacious, gallery-proportioned preview plates */}
-                      {item.previews?.length > 0 && (
-                        <div className="md:col-span-6">
-                          <div
-                            className={`grid gap-4 ${
-                              item.previews.length === 1
-                                ? 'grid-cols-1'
-                                : 'grid-cols-2'
-                            }`}
-                          >
-                            {item.previews.slice(0, 4).map((src, i) => (
-                              <button
-                                key={src}
-                                type="button"
-                                onClick={() =>
-                                  openLightbox({
-                                    title: item.company,
-                                    images: item.previews.map((url, idx) => ({
-                                      src: url,
-                                      alt: `${item.company} work sample ${idx + 1}`,
-                                    })),
-                                    index: i,
-                                  })
-                                }
-                                onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
-                                onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                                className="group relative aspect-[4/3] overflow-hidden border border-[var(--line-light)] bg-[#E6E4DD]"
-                              >
-                                <img
-                                  src={src}
-                                  alt={`${item.company} work preview ${i + 1}`}
-                                  loading="lazy"
-                                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                                />
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                {active.highlights.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-sm text-[#17151D]"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#2824DC]" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Clean, deduplicated preview grid (opens lightbox on click) */}
+              {active.previews?.length > 0 && (
+                <div className="mt-8 border-t border-[var(--line-light)] pt-6">
+                  <p className="font-index mb-3 text-[var(--on-light-subtle)]">
+                    Selected visuals ({active.previews.length})
+                  </p>
+                  <div
+                    className={`grid gap-3 ${
+                      active.previews.length >= 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'
+                    }`}
+                  >
+                    {active.previews.slice(0, 4).map((src, i) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() =>
+                          openLightbox({
+                            title: active.company,
+                            images: active.previews.map((url, idx) => ({
+                              src: url,
+                              alt: `${active.company} work sample ${idx + 1}`,
+                            })),
+                            index: i,
+                          })
+                        }
+                        onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
+                        onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                        className="group relative aspect-square overflow-hidden border border-[var(--line-light)] bg-[#EFEEE8]"
+                      >
+                        <img
+                          src={src}
+                          alt={`${active.company} work preview ${i + 1}`}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      </button>
+                    ))}
                   </div>
                 </div>
-              </div>
-            )
-          })}
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

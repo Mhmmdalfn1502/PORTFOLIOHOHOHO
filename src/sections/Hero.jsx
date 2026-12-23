@@ -65,22 +65,22 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0B0A0F] pt-[72px] text-[#F7F6F2]"
     >
-      {/* Subtle cobalt ambient stage lighting */}
+      {/* Restored background real-time cobalt fluted-glass optical lines */}
       <div
         ref={planeWrapRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-90 will-change-transform"
       >
-        <OpticalPlane intensity={0.85} />
-      </div>
-
-      {/* Right-stage monumental 3D puzzle sculpture with prismatic motion-blur dispersion */}
-      <div className="pointer-events-none absolute inset-y-[72px] right-0 z-[2] hidden w-[56%] max-w-[920px] md:block">
-        <PuzzleSculpture3D />
+        <OpticalPlane intensity={0.95} />
       </div>
 
       {/* Architectural hairline framing */}
       <HairlineGrid variant="dark" className="z-[1]" />
+
+      {/* Right-stage floating 3D puzzle sculpture with orbiting rainbow glow */}
+      <div className="pointer-events-none absolute inset-y-[76px] right-0 z-[2] hidden w-[52%] max-w-[820px] md:block">
+        <PuzzleSculpture3D />
+      </div>
 
       {/* Top micro metadata row */}
       <div className="relative z-10 mx-auto w-full max-w-[1680px] border-t border-white/10 px-[var(--gutter)] pt-6">
@@ -149,13 +149,13 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Mobile 3D sculpture plate */}
-        <div className="pointer-events-none mt-10 h-64 w-full md:hidden">
+        {/* Mobile 3D puzzle sculpture */}
+        <div className="pointer-events-none mt-8 h-72 w-full md:hidden">
           <PuzzleSculpture3D />
         </div>
       </div>
 
-      {/* Bottom monumental cropped display wordmark */}
+      {/* Bottom monumental cropped display wordmark + restored fluted-glass base edge */}
       <div className="relative z-10 w-full border-t border-white/10">
         <div
           ref={wordmarkRef}
@@ -170,6 +170,12 @@ export function Hero() {
             </RevealText>
           </h1>
         </div>
+
+        {/* Restored subtle fluted refractive base edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none h-5 w-full border-t border-white/10 fluted-glass"
+        />
       </div>
     </section>
   )
