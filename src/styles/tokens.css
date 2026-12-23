@@ -1,0 +1,56 @@
+:root {
+  /* Brand Accent — Sampled verbatim from Figma NEW PORTFOLIO (node 569:1262) */
+  --cobalt: #2824dc;
+  --cobalt-bright: #3a36f0;
+  --cobalt-deep: #1b189e;
+  --cobalt-soft: #7976eb;
+  --cobalt-mist: #c9c8f6;
+  --cobalt-wash: rgba(40, 36, 220, 0.14);
+
+  /* Editorial Stage Surfaces */
+  --obsidian: #0b0a0f;
+  --obsidian-soft: #131218;
+  --ink-stage: #17151d;
+  --paper: #f7f6f2;
+  --paper-alt: #efeee8;
+  --pure-white: #ffffff;
+
+  /* Text Tokens (calibrated for >= 4.5:1 AA contrast) */
+  --on-dark: #f7f6f2;
+  --on-dark-muted: #aba9b5;
+  --on-dark-subtle: #858391;
+  --on-light: #17151d;
+  --on-light-muted: #514f5b;
+  --on-light-subtle: #686673;
+
+  /* Architectural Hairline Dividers */
+  --line-dark: rgba(247, 246, 242, 0.12);
+  --line-dark-strong: rgba(247, 246, 242, 0.24);
+  --line-light: rgba(23, 21, 29, 0.12);
+  --line-light-strong: rgba(23, 21, 29, 0.28);
+  --line-cobalt: rgba(255, 255, 255, 0.22);
+
+  /* Typography */
+  --font-sans: 'Inter Tight', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-micro: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);     /* 11–12px */
+  --text-body-sm: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);   /* 14–15px */
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);            /* 16–18px */
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);           /* 20–28px */
+  --text-section: clamp(2.5rem, 1.8rem + 3.8vw, 5.5rem);          /* 40–88px */
+  --text-hero: clamp(3.4rem, 1.8rem + 9.2vw, 10.5rem);            /* 54–168px */
+  --text-statement: clamp(2.75rem, 1.6rem + 6vw, 7.25rem);        /* 44–116px */
+
+  /* Layout Rhythm */
+  --gutter: clamp(1.25rem, 0.8rem + 2.4vw, 3.5rem);
+  --container-max: 1680px;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-roll: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
