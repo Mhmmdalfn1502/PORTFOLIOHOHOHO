@@ -108,10 +108,8 @@
 
 /* Bulletproof dark surface utilities for sticky header, drawer & image badges */
 .header-scrolled {
-  background-color: rgba(11, 10, 15, 0.92);
+  background-color: #0b0a0f;
   border-bottom: 1px solid rgba(247, 246, 242, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .mobile-drawer-surface {
@@ -122,6 +120,23 @@
   background-color: rgba(11, 10, 15, 0.86);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+/* Smooth accordion disclosure for Experience ledger */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.52s var(--ease-expo), opacity 0.36s ease;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
 }
 
 /* Editorial underline link */

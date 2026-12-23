@@ -6,6 +6,7 @@ import { PROFILE } from '../data/profile'
 import { useLocalTime } from '../hooks/useLocalTime'
 import { useTransition } from '../context/TransitionContext'
 import { OpticalPlane } from '../components/motion/OpticalPlane'
+import { PuzzleSculpture3D } from '../components/motion/PuzzleSculpture3D'
 import { RevealText } from '../components/motion/RevealText'
 import { MagneticButton } from '../components/motion/MagneticButton'
 import { RollingText } from '../components/motion/RollingText'
@@ -42,8 +43,8 @@ export function Hero() {
       }
       if (planeWrapRef.current) {
         gsap.to(planeWrapRef.current, {
-          yPercent: 12,
-          scale: 1.06,
+          yPercent: 10,
+          scale: 1.04,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -64,13 +65,18 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0B0A0F] pt-[72px] text-[#F7F6F2]"
     >
-      {/* Background real-time cobalt chromatic refraction optical stage */}
+      {/* Subtle cobalt ambient stage lighting */}
       <div
         ref={planeWrapRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-90 will-change-transform"
       >
-        <OpticalPlane intensity={0.95} />
+        <OpticalPlane intensity={0.85} />
+      </div>
+
+      {/* Right-stage monumental 3D puzzle sculpture with prismatic motion-blur dispersion */}
+      <div className="pointer-events-none absolute inset-y-[72px] right-0 z-[2] hidden w-[56%] max-w-[920px] md:block">
+        <PuzzleSculpture3D />
       </div>
 
       {/* Architectural hairline framing */}
@@ -101,65 +107,55 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Middle editorial thesis + puzzle mark */}
+      {/* Middle editorial thesis (red-box flat puzzle card removed) */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-[1680px] px-[var(--gutter)] py-12 md:py-16">
-        <div className="grid items-end gap-10 md:grid-cols-12">
-          <div className="md:col-span-8">
-            <p className="font-index mb-5 text-[#7976EB]">01 / Introduction</p>
-            <p className="type-lead max-w-2xl font-normal text-[#E6E5EB]">
-              <RevealText immediate delay={0.12} blur>
-                I&apos;m <strong className="font-semibold text-white">Muhammad Alfan</strong> —
-                crafting visual identities, digital products, and responsive interfaces where every
-                detail <span className="font-editorial text-[1.15em] text-[#C9C8F6]">makes sense.</span>
-              </RevealText>
-            </p>
+        <div className="max-w-2xl md:max-w-[54%]">
+          <p className="font-index mb-5 text-[#7976EB]">01 / Introduction</p>
+          <p className="type-lead max-w-xl font-normal text-[#E6E5EB]">
+            <RevealText immediate delay={0.12} blur>
+              I&apos;m <strong className="font-semibold text-white">Muhammad Alfan</strong> —
+              crafting visual identities, campaigns, and digital product experiences where every
+              detail <span className="font-editorial text-[1.15em] text-[#C9C8F6]">makes sense.</span>
+            </RevealText>
+          </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <MagneticButton
-                as="a"
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault()
-                  navigateTo('/#work', 'Selected Work')
-                }}
-                onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
-                onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                className="group inline-flex h-12 items-center gap-3 bg-[#2824DC] px-7 text-sm font-medium text-white transition-colors hover:bg-[#3A36F0]"
-              >
-                <RollingText>View Selected Work</RollingText>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </MagneticButton>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <MagneticButton
+              as="a"
+              href="#work"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateTo('/#work', 'Selected Work')
+              }}
+              onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
+              onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+              className="group inline-flex h-12 items-center gap-3 bg-[#2824DC] px-7 text-sm font-medium text-white transition-colors hover:bg-[#3A36F0]"
+            >
+              <RollingText>View Selected Work</RollingText>
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </MagneticButton>
 
-              <MagneticButton
-                as="button"
-                type="button"
-                onClick={openContact}
-                onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
-                onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                className="group inline-flex h-12 items-center gap-3 border border-white/20 bg-[#0B0A0F]/45 px-7 text-sm font-medium text-[#F7F6F2] backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/10"
-              >
-                <RollingText>Start a Conversation</RollingText>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </MagneticButton>
-            </div>
+            <MagneticButton
+              as="button"
+              type="button"
+              onClick={openContact}
+              onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
+              onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+              className="group inline-flex h-12 items-center gap-3 border border-white/20 bg-[#0B0A0F]/45 px-7 text-sm font-medium text-[#F7F6F2] backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/10"
+            >
+              <RollingText>Start a Conversation</RollingText>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </MagneticButton>
           </div>
+        </div>
 
-          {/* Right geometric puzzle emblem + crosshair specimen */}
-          <div className="hidden flex-col items-end justify-end md:col-span-4 md:flex">
-            <div className="relative flex h-44 w-44 items-center justify-center border border-white/12 bg-[#0B0A0F]/30 backdrop-blur-[3px] lg:h-52 lg:w-52">
-              <span className="font-index absolute left-3 top-2.5 text-[#ABA9B5]">FIG 01</span>
-              <span className="font-index absolute bottom-2.5 right-3 text-[#7976EB]">MARK</span>
-              <img
-                src="/brand/mark-white.png"
-                alt="Muhammad Alfan emblem"
-                className="h-24 w-24 object-contain opacity-95 drop-shadow-[0_0_32px_rgba(40,36,220,0.45)] transition-transform duration-700 ease-out hover:rotate-12 lg:h-28 lg:w-28"
-              />
-            </div>
-          </div>
+        {/* Mobile 3D sculpture plate */}
+        <div className="pointer-events-none mt-10 h-64 w-full md:hidden">
+          <PuzzleSculpture3D />
         </div>
       </div>
 
-      {/* Bottom monumental cropped display wordmark + optical refraction veil */}
+      {/* Bottom monumental cropped display wordmark */}
       <div className="relative z-10 w-full border-t border-white/10">
         <div
           ref={wordmarkRef}
@@ -174,12 +170,6 @@ export function Hero() {
             </RevealText>
           </h1>
         </div>
-
-        {/* Subtle fluted refractive base edge */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none h-5 w-full border-t border-white/10 fluted-glass"
-        />
       </div>
     </section>
   )
