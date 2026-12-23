@@ -8,7 +8,7 @@ export function Capabilities() {
   const stats = [
     { value: String(PROJECTS.length), label: 'Archived Projects' },
     { value: '03', label: 'Core Disciplines' },
-    { value: `${TOOLKIT.length}+`, label: 'Tools & Technologies' },
+    { value: `${TOOLKIT.length}`, label: 'Design Tools' },
   ]
 
   return (
@@ -26,7 +26,7 @@ export function Capabilities() {
             <span>05 / Capabilities &amp; Credentials</span>
           </p>
           <span className="font-index hidden text-[#858391] sm:inline">
-            Design · Product · Frontend
+            Brand · UI/UX · Campaign
           </span>
         </div>
 
@@ -41,8 +41,8 @@ export function Capabilities() {
               </RevealText>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-[#ABA9B5]">
-              Bridging graphic communication, UI/UX product thinking, and frontend engineering to keep
-              visual intent intact from concept to browser.
+              Bridging brand communication, visual storytelling, and UI/UX product thinking so every
+              touchpoint feels intentional, coherent, and effortless to use.
             </p>
           </div>
 
@@ -112,12 +112,12 @@ export function Capabilities() {
           </div>
         </div>
 
-        {/* Toolkit marquee & structured index */}
+        {/* Clean editorial toolkit row */}
         <div className="mt-20 border-t border-white/12 pt-10">
-          <p className="font-index mb-6 text-[#858391]">Toolkit &amp; Stack</p>
+          <p className="font-index mb-6 text-[#858391]">Design Toolkit</p>
           <div className="marquee-wrap overflow-hidden">
             <div className="marquee-track items-center gap-12">
-              {[...TOOLKIT, ...TOOLKIT].map((tool, i) => (
+              {[...TOOLKIT, ...TOOLKIT, ...TOOLKIT].map((tool, i) => (
                 <div key={`${tool.name}-${i}`} className="flex shrink-0 items-baseline gap-2.5">
                   <span className="text-xl font-medium tracking-[-0.02em] text-[#F7F6F2]/90">
                     {tool.name}

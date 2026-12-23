@@ -220,9 +220,6 @@ export default function ProjectDetailPage() {
                   loading={i === 0 ? 'eager' : 'lazy'}
                   className="h-auto w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                 />
-                <span className="font-index badge-obsidian absolute left-4 top-4 px-2.5 py-1 text-white">
-                  FIG {String(i + 1).padStart(2, '0')}
-                </span>
               </button>
             ))}
           </div>

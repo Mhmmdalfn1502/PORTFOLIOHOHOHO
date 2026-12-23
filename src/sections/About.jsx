@@ -76,9 +76,6 @@ export function About() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-[#2824DC]/12 to-transparent"
               />
-              <span className="font-index absolute bottom-3 left-3 bg-[#17151D] px-2.5 py-1 text-[#F7F6F2]">
-                FIG 02 / {PROFILE.name}
-              </span>
             </div>
           </div>
 

@@ -9,7 +9,7 @@ import { ContactBand } from '../sections/ContactBand'
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = 'Muhammad Alfan — Graphic Designer, UI/UX & Frontend Developer'
+    document.title = 'Muhammad Alfan — Graphic & UI/UX Designer'
   }, [])
 
   return (

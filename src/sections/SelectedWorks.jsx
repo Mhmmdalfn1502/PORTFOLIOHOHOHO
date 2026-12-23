@@ -124,9 +124,6 @@ export function SelectedWorks() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 refraction-veil"
                     />
-                    <span className="font-index badge-obsidian absolute left-4 top-4 px-2.5 py-1 text-white">
-                      {project.index} / 03
-                    </span>
                   </a>
                 </div>
 
@@ -134,7 +131,7 @@ export function SelectedWorks() {
                 <div className={`flex flex-col justify-between md:col-span-5 ${reverse ? 'md:order-1' : ''}`}>
                   <div>
                     <p className="font-index text-[#7976EB]">
-                      {project.categoryLabel}
+                      {project.index} / 03 · {project.categoryLabel}
                       {project.year ? ` · ${project.year}` : ''}
                     </p>
                     <h3 className="display-tight mt-4 text-3xl font-semibold sm:text-4xl lg:text-5xl">

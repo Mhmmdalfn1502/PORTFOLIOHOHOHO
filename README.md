@@ -1,6 +1,6 @@
 # Muhammad Alfan — Portfolio Redesign
 
-Redesigned editorial portfolio website for **Muhammad Alfan** (Graphic Designer · UI/UX Designer · Frontend Developer), built on branch `feature/portfolio-redesign`.
+Redesigned editorial portfolio website for **Muhammad Alfan** (Graphic Designer · UI/UX Designer).
 
 ## Creative Direction
 

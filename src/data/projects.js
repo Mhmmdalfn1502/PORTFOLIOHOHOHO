@@ -151,14 +151,14 @@ export const PROJECTS = [
     type: 'case-study',
     featured: true,
     year: '',
-    role: 'UI/UX Designer & Frontend Developer',
+    role: 'UI/UX Designer',
     platform: 'Web',
     cover:
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SHOWTY%20BEAUTY.png-B98dTiKK6NatM8NoMd6dBBkyqEmMBW.jpeg',
     summary:
       'A premium beauty shopping experience with a clear product journey, editorial visual language, and intuitive checkout flow.',
     caseStudy: {
-      eyebrow: 'UI/UX Designer & Frontend Developer · Web',
+      eyebrow: 'UI/UX Designer · Web',
       overview:
         'A premium beauty shopping experience with a clear product journey, editorial visual language, and intuitive checkout flow.',
       sections: [

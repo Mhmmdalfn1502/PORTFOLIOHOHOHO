@@ -1,8 +1,8 @@
 export const PROFILE = {
   name: 'Muhammad Alfan',
   shortName: 'Alfan',
-  roles: ['Graphic Designer', 'UI/UX Designer', 'Frontend Developer'],
-  roleLine: 'Graphic Designer · UI/UX Designer · Frontend Developer',
+  roles: ['Graphic Designer', 'UI/UX Designer'],
+  roleLine: 'Graphic Designer · UI/UX Designer',
   location: 'Bogor, Indonesia',
   timezone: 'Asia/Jakarta',
   availability: 'Available for full-time opportunities, freelance & collaboration',
@@ -24,7 +24,7 @@ export const PROFILE = {
     "I'm Muhammad Alfan, a designer focused on creating thoughtful digital experiences, visual identities, and communication designs that balance aesthetics with purpose.",
   meta: [
     { label: 'Based in', value: 'Bogor, Indonesia' },
-    { label: 'Focus', value: 'Design · UI/UX · Frontend Developer' },
+    { label: 'Focus', value: 'Graphic Design · UI/UX Design' },
     { label: 'Available for', value: 'Collaboration · Full-time · Freelance' },
   ],
   socials: [
@@ -66,9 +66,9 @@ export const CAPABILITIES = [
   },
   {
     index: '03',
-    title: 'Frontend Development',
+    title: 'Campaign & Motion Design',
     description:
-      'Translating visual systems into clean, responsive, interactive interfaces using React, Next.js, Tailwind CSS, and modern web standards.',
+      'Product campaigns, launch visuals, social content systems, and foundational motion graphics that keep brand storytelling cohesive.',
   },
 ]
 
@@ -109,7 +109,7 @@ export const EDUCATION = [
   {
     period: '2021 — 2025',
     institution: 'IBI Kesatuan Bogor',
-    detail: "Bachelor's of Information Technology · Focus: UI/UX Design, Web Development, Software Engineering & Database Management",
+    detail: "Bachelor's of Information Technology · Focus: UI/UX Design & Digital Media",
   },
   {
     period: '2017 — 2020',
@@ -130,24 +130,14 @@ export const RECOGNITION = [
     issuer: 'International Invitational Competition',
   },
   {
-    year: '2024',
-    title: 'Front-End Developer Training Certificate',
-    issuer: 'Dibimbing',
-  },
-  {
     year: '2023',
     title: '2nd Place — Web Design Competition (ISC 2023)',
     issuer: 'Kristen Duta Wacana University (Intellect.ai)',
   },
   {
-    year: '2023',
-    title: 'Intermediate Fullstack Web Development (Independent Study Batch 5)',
-    issuer: 'React, MongoDB, Flask & RESTful API',
-  },
-  {
-    year: '2023',
-    title: 'Programming & Software Development / Junior Web Development',
-    issuer: 'KOMINFO, BPPTIK & Digital Talent Scholarship',
+    year: '2022',
+    title: 'Graphic Design Academy 2022',
+    issuer: 'State University of Jakarta',
   },
 ]
 
@@ -155,13 +145,8 @@ export const TOOLKIT = [
   { name: 'Figma', category: 'UI/UX' },
   { name: 'Adobe Illustrator', category: 'Vector' },
   { name: 'Adobe Photoshop', category: 'Imaging' },
-  { name: 'Adobe Premiere Pro', category: 'Motion' },
+  { name: 'Adobe Lightroom', category: 'Color' },
+  { name: 'Adobe Premiere Pro', category: 'Video' },
   { name: 'Adobe After Effects', category: 'Motion' },
   { name: 'Canva', category: 'Design' },
-  { name: 'React.js', category: 'Frontend' },
-  { name: 'Next.js', category: 'Frontend' },
-  { name: 'Tailwind CSS', category: 'Styling' },
-  { name: 'JavaScript', category: 'Code' },
-  { name: 'VS Code', category: 'Dev' },
-  { name: 'GitHub', category: 'Workflow' },
 ]
