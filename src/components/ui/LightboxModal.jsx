@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useTransition } from '../../context/TransitionContext'
 
 export function LightboxModal() {
@@ -29,37 +29,51 @@ export function LightboxModal() {
 
   const { images, index, title } = lightbox
   const current = images[index]
+  const isVideo = current?.type === 'video'
   const hasMultiple = images.length > 1
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${title} image preview`}
+      aria-label={`${title} ${isVideo ? 'video' : 'image'} preview`}
       className="fixed inset-0 z-[85] flex flex-col justify-between bg-[#0B0A0F]/95 p-4 text-[#F7F6F2] backdrop-blur-md sm:p-8"
     >
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <span className="font-index text-[#7976EB]">
+        <div className="flex items-center gap-4 min-w-0">
+          <span className="font-index shrink-0 text-[#7976EB]">
             {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
           </span>
-          <span className="truncate text-sm font-medium">{title}</span>
+          <span className="truncate text-sm font-medium">{current.alt || title}</span>
         </div>
-        <button
-          type="button"
-          onClick={closeLightbox}
-          aria-label="Close preview"
-          className="flex h-10 w-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-white/40"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-3 shrink-0">
+          {isVideo && current.driveUrl && (
+            <a
+              href={current.driveUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="font-index inline-flex h-10 items-center gap-1.5 border border-white/15 px-3 text-white transition-colors hover:border-[#7976EB] hover:text-[#C9C8F6]"
+            >
+              <span>Open in Drive</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={closeLightbox}
+            aria-label="Close preview"
+            className="flex h-10 w-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-white/40"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center py-4">
         {hasMultiple && (
           <button
             type="button"
-            aria-label="Previous image"
+            aria-label={isVideo ? 'Previous reel' : 'Previous image'}
             onClick={() =>
               openLightbox({
                 ...lightbox,
@@ -72,16 +86,29 @@ export function LightboxModal() {
           </button>
         )}
 
-        <img
-          src={current.src || current}
-          alt={current.alt || title}
-          className="max-h-[82vh] w-auto max-w-[90vw] object-contain"
-        />
+        {isVideo ? (
+          <div className="aspect-[9/16] h-[78vh] max-h-[820px] max-w-[82vw] overflow-hidden border border-white/15 bg-black shadow-2xl">
+            <iframe
+              key={current.embedUrl}
+              src={current.embedUrl}
+              title={current.alt || title}
+              allow="autoplay; fullscreen; encrypted-media"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        ) : (
+          <img
+            src={current.src || current}
+            alt={current.alt || title}
+            className="max-h-[82vh] w-auto max-w-[90vw] object-contain"
+          />
+        )}
 
         {hasMultiple && (
           <button
             type="button"
-            aria-label="Next image"
+            aria-label={isVideo ? 'Next reel' : 'Next image'}
             onClick={() =>
               openLightbox({
                 ...lightbox,

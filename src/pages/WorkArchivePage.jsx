@@ -147,6 +147,7 @@ export default function WorkArchivePage() {
                     )}
                     <span className="font-index badge-obsidian absolute bottom-3 right-3 px-2 py-1 text-white">
                       {project.images.length} {project.images.length === 1 ? 'img' : 'imgs'}
+                      {project.videos?.length ? ` · ${project.videos.length} reels` : ''}
                     </span>
                   </div>
 

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Plus } from 'lucide-react'
 import { PROJECTS } from '../data/projects'
 import { useTransition } from '../context/TransitionContext'
 import { RevealText } from '../components/motion/RevealText'
@@ -188,7 +188,7 @@ export default function ProjectDetailPage() {
             <span className="font-index text-[#858391]">Click any image to inspect full size</span>
           </div>
 
-          {project.images.length >= 6 ? (
+          {project.images.length >= 3 ? (
             <div className="columns-1 gap-6 sm:columns-2 md:gap-8 lg:columns-3">
               {project.images.map((img, i) => (
                 <button
@@ -248,6 +248,59 @@ export default function ProjectDetailPage() {
                   </button>
                 )
               })}
+            </div>
+          )}
+
+          {/* Motion & Video Reels (for projects with Google Drive video campaigns) */}
+          {project.videos?.length > 0 && (
+            <div className="mt-20 md:mt-28">
+              <div className="mb-10 flex items-center justify-between border-b border-white/12 pb-5">
+                <p className="font-index text-[#7976EB]">
+                  Motion &amp; Video Reels ({String(project.videos.length).padStart(2, '0')})
+                </p>
+                <span className="font-index text-[#858391]">Click any reel to play</span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
+                {project.videos.map((video, i) => (
+                  <button
+                    key={video.id}
+                    type="button"
+                    onClick={() =>
+                      openLightbox({
+                        title: `${project.title} — Motion Reels`,
+                        images: project.videos,
+                        index: i,
+                      })
+                    }
+                    onMouseEnter={() => setCursorState({ mode: 'view', label: 'Play' })}
+                    onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                    className="group relative aspect-[9/16] w-full overflow-hidden border border-white/12 bg-[#14131A] text-left"
+                  >
+                    <img
+                      src={video.poster}
+                      alt={video.alt}
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0A0F]/60 via-transparent to-[#0B0A0F]/20 transition-opacity duration-500 group-hover:opacity-80"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-[#0B0A0F]/65 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-[#7976EB] group-hover:bg-[#2824DC]"
+                    >
+                      <Play className="ml-0.5 h-5 w-5 fill-current" />
+                    </span>
+                    <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                      <span className="font-index badge-obsidian px-2.5 py-1 text-white">
+                        {String(i + 1).padStart(2, '0')} / Reel
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
