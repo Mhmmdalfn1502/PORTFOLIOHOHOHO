@@ -378,12 +378,86 @@ export const PROJECTS = [
       },
     ],
   },
-
-  // =========================================================================
-  // 09–29: VISUAL SHOWCASES (ORIGINAL + DRIVE ARCHIVE ASSETS)
-  // =========================================================================
   {
     index: '09',
+    slug: 'alfan-project-portfolio',
+    title: 'Muhammad Alfan — Previous Portfolio',
+    shortTitle: 'Alfan Portfolio',
+    discipline: 'ui-ux',
+    categoryLabel: 'Web Design · UI/UX Design',
+    filterGroup: 'UI/UX',
+    type: 'case-study',
+    featured: true,
+    year: '2026',
+    role: 'UI/UX Designer',
+    platform: 'Web · Multi-Language',
+    liveUrl: 'https://alfan-project.vercel.app/',
+    cover: '/projects/alfan-project/01-hero.png',
+    summary:
+      'An editorial light-mode personal portfolio uniting graphic design, live motion reels, interactive work history, and dedicated UI/UX case studies with 4-language support.',
+    caseStudy: {
+      eyebrow: 'UI/UX Designer · Web · 2026',
+      overview:
+        'A previous edition of my personal portfolio designed around crisp editorial typography, generous white space, and royal blue accents — bringing together a floating visual archive, vertical motion reels, an interactive work-experience switcher, and dedicated Graphic Design and UI/UX Design archive pages.',
+      sections: [
+        {
+          label: 'Structure & Navigation',
+          heading: 'Editorial clarity across disciplines and languages',
+          body: 'A floating pill navigation bar anchors the experience with direct jumps to About, Experience, and Projects alongside a four-language switcher (English, Bahasa Indonesia, Arabic, and Mandarin) and a persistent contact dialog.',
+        },
+        {
+          label: 'Interactive Experience',
+          heading: 'Showcasing multidisciplinary work in context',
+          body: 'Work history pairs seven selectable role tabs with a live vertical visual strip, while dedicated category routes separate Graphic Design and UI/UX Design portfolios cleanly from the curated homepage highlights.',
+        },
+      ],
+      userFlow: [
+        'Hero & Discipline Ticker',
+        'Visual Archive',
+        'Motion Reels',
+        'Interactive Experience',
+        'Category Archives',
+      ],
+      highlights: [
+        { number: '01', text: 'Minimalist light editorial UI with dark contrast contact CTA' },
+        { number: '02', text: 'Floating pill navbar with 4-language switcher (EN · ID · AR · ZH)' },
+        { number: '03', text: 'Interactive 7-role Work Experience tabs & visual preview strip' },
+        { number: '04', text: 'Dedicated Graphic Design & UI/UX Design multi-page archives' },
+      ],
+    },
+    images: [
+      {
+        src: '/projects/alfan-project/01-hero.png',
+        alt: 'Previous portfolio hero section and floating pill navigation',
+      },
+      {
+        src: '/projects/alfan-project/02-visual-archive.png',
+        alt: 'Previous portfolio Visual Archive interactive showcase',
+      },
+      {
+        src: '/projects/alfan-project/03-about.png',
+        alt: 'Previous portfolio About Me section with floating design callouts',
+      },
+      {
+        src: '/projects/alfan-project/04-experience.png',
+        alt: 'Previous portfolio interactive Work Experience section',
+      },
+      {
+        src: '/projects/alfan-project/05-categories.png',
+        alt: 'Previous portfolio Graphic Design and UI/UX Design category cards',
+      },
+      {
+        src: '/projects/alfan-project/06-contact-footer.png',
+        alt: 'Previous portfolio dark Contact CTA and editorial footer',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 10–30: VISUAL SHOWCASES (ORIGINAL + DRIVE ARCHIVE ASSETS)
+  // =========================================================================
+  {
+    index: '10',
     slug: 'bestari-property',
     title: 'Bestari Property',
     shortTitle: 'Bestari Property',
@@ -414,7 +488,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '10',
+    index: '11',
     slug: 'sinergihub',
     title: 'Sinergihub',
     shortTitle: 'Sinergihub',
@@ -440,7 +514,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '11',
+    index: '12',
     slug: 'unopaw',
     title: 'Unopaw',
     shortTitle: 'Unopaw',
@@ -463,7 +537,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '12',
+    index: '13',
     slug: 'arcane-perfume',
     title: 'Arcane Perfume',
     shortTitle: 'Arcane Perfume',
@@ -495,7 +569,7 @@ export const PROJECTS = [
     ].map((src, i) => ({ src, alt: `Arcane Perfume campaign visual ${i + 1}` })),
   },
   {
-    index: '13',
+    index: '14',
     slug: 'transportech-ivi',
     title: 'Transportech IVI',
     shortTitle: 'Transportech IVI',
@@ -520,7 +594,7 @@ export const PROJECTS = [
     ].map((src, i) => ({ src, alt: `Transportech IVI interface screen ${i + 1}` })),
   },
   {
-    index: '14',
+    index: '15',
     slug: 'intellect-ai',
     title: 'Intellect.ai',
     shortTitle: 'Intellect.ai',
@@ -539,7 +613,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '15',
+    index: '16',
     slug: 'antuisi-studio',
     title: 'Antuisi Studio',
     shortTitle: 'Antuisi Studio',
@@ -561,7 +635,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '16',
+    index: '17',
     slug: 'bisindo',
     title: 'BISINDO',
     shortTitle: 'BISINDO',
@@ -580,7 +654,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '17',
+    index: '18',
     slug: 'info-kuliner',
     title: 'Info-Kuliner',
     shortTitle: 'Info-Kuliner',
@@ -604,7 +678,7 @@ export const PROJECTS = [
     ].map((src, i) => ({ src, alt: `Info-Kuliner presentation slide ${i + 1}` })),
   },
   {
-    index: '18',
+    index: '19',
     slug: 'pustaka-bumantara',
     title: 'Pustaka Bumantara',
     shortTitle: 'Pustaka Bumantara',
@@ -626,7 +700,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '19',
+    index: '20',
     slug: 'fuse-identity-cards',
     title: 'Fuse Identity Cards',
     shortTitle: 'Fuse Identity Cards',
@@ -644,7 +718,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '20',
+    index: '21',
     slug: 'nirmalab',
     title: 'Nirmalab',
     shortTitle: 'Nirmalab',
@@ -662,7 +736,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '21',
+    index: '22',
     slug: 'canon-landing-page',
     title: 'Canon Landing Page',
     shortTitle: 'Canon Landing Page',
@@ -680,7 +754,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '22',
+    index: '23',
     slug: 'meranto',
     title: 'Meranto',
     shortTitle: 'Meranto',
@@ -702,7 +776,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '23',
+    index: '24',
     slug: 'hotel-booking-experience',
     title: 'Hotel Booking Experience',
     shortTitle: 'Hotel Booking',
@@ -720,7 +794,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '24',
+    index: '25',
     slug: 'daften-perfume',
     title: 'Daften Perfume',
     shortTitle: 'Daften Perfume',
@@ -738,7 +812,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '25',
+    index: '26',
     slug: 'harfest-2024',
     title: 'HarFest 2024',
     shortTitle: 'HarFest 2024',
@@ -756,7 +830,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '26',
+    index: '27',
     slug: 'antuisi-studio-social',
     title: 'Antuisi Studio Social',
     shortTitle: 'Antuisi Social',
@@ -774,7 +848,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '27',
+    index: '28',
     slug: 'fan-store',
     title: 'Fan Store',
     shortTitle: 'Fan Store',
@@ -792,7 +866,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '28',
+    index: '29',
     slug: 'cloud-screen',
     title: 'Cloud Screen',
     shortTitle: 'Cloud Screen',
@@ -810,7 +884,7 @@ export const PROJECTS = [
     ],
   },
   {
-    index: '29',
+    index: '30',
     slug: 'muhammad-alfan-portfolio',
     title: 'Muhammad Alfan | Portfolio',
     shortTitle: 'Portfolio v1',

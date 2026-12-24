@@ -44,7 +44,7 @@ export default function WorkArchivePage() {
                 </RevealText>
               </h1>
               <p className="max-w-md text-sm leading-relaxed text-[#ABA9B5] md:text-right">
-                All {PROJECTS.length} works — five featured brand campaigns, three full UI/UX case
+                All {PROJECTS.length} works — five featured brand campaigns, four full UI/UX case
                 studies, and visual plates spanning campaigns, products, and brand identity.
               </p>
             </div>

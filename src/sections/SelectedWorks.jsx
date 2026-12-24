@@ -74,7 +74,7 @@ export function SelectedWorks() {
 
           <div className="md:col-span-5 md:flex md:flex-col md:items-end">
             <p className="max-w-md text-sm leading-relaxed text-[#ABA9B5] md:text-right">
-              Three end-to-end UI/UX case studies presented with full process context — from user
+              Four end-to-end UI/UX case studies presented with full process context — from user
               flows and hierarchy to finished product interfaces.
             </p>
             <a
@@ -207,7 +207,7 @@ export function SelectedWorks() {
                   <div className={`flex flex-col justify-between md:col-span-5 ${reverse ? 'md:order-1' : ''}`}>
                     <div>
                       <p className="font-index text-[#7976EB]">
-                        0{idx + 1} / 03 · {project.categoryLabel}
+                        0{idx + 1} / 0{FEATURED_CASE_STUDIES.length} · {project.categoryLabel}
                         {project.year ? ` · ${project.year}` : ''}
                       </p>
                       <h3 className="display-tight mt-4 text-3xl font-semibold sm:text-4xl lg:text-5xl">
