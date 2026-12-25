@@ -16,6 +16,38 @@ export const PROJECTS = [
     cover: '/covers/vaseline.png',
     images: [
       {
+        src: '/projects/vaseline/october-deals-gluta-hya-pdrn.jpg',
+        alt: 'Vaseline October Deals Gluta-Hya PDRN Glass Skin Like Jennie campaign banner',
+      },
+      {
+        src: '/projects/vaseline/lock-to-unlock-uv-extra-brightening.jpg',
+        alt: 'Vaseline Lock to Unlock UV Extra Brightening GlutaGlow Lotion campaign banner',
+      },
+      {
+        src: '/projects/vaseline/gluta-hya-spf50-photoage-defense.jpg',
+        alt: 'Vaseline Gluta-Hya SPF 50+ Photoage Defense UV Serum campaign banner',
+      },
+      {
+        src: '/projects/vaseline/vitamin-20x-brightening-series.jpg',
+        alt: 'Vaseline Vitamin 20X Brightening Power body serum series banner',
+      },
+      {
+        src: '/projects/vaseline/vitamin-bright-protect.jpg',
+        alt: 'Vaseline Vitamin Bright + Protect Body Serum 100ml product visual',
+      },
+      {
+        src: '/projects/vaseline/vitamin-firm-glow.jpg',
+        alt: 'Vaseline Vitamin Firm + Glow Body Serum 100ml product visual',
+      },
+      {
+        src: '/projects/vaseline/vitamin-radiant-fresh.jpg',
+        alt: 'Vaseline Vitamin Radiant + Fresh Body Serum 100ml product visual',
+      },
+      {
+        src: '/projects/vaseline/vitamin-soft-glow.jpg',
+        alt: 'Vaseline Vitamin Soft + Glow Body Serum 100ml product visual',
+      },
+      {
         src: '/projects/vaseline/promo-guncang-12-12.jpg',
         alt: 'Vaseline Promo Guncang 12.12 Album Ruby Jennie flash sale campaign visual',
       },
@@ -32,7 +64,7 @@ export const PROJECTS = [
         'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Vaseline%20Pro%20Derma%20Moist%20Cream%20%26%20Body%20Lotion%20Series-KJU36FdUpAYzkDEdOy7dbVN5tNO3wY.png',
         'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/TRIPLE%20PACK-KULIT%20LEBIH%20CERAH%26GLOWING-GRX5aweh741PRqABzbIcU9FCnSeWmS.png',
         'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/TRIPLE%20PACK-KULIT%20LEBIH%20CERAH%26GLOWING%20%282%29-U7WT03dEPLCYQbmXzS6mv7r7ktd4gu.png',
-      ].map((src, i) => ({ src, alt: `Vaseline beauty campaign visual ${i + 3}` })),
+      ].map((src, i) => ({ src, alt: `Vaseline beauty campaign visual ${i + 11}` })),
     ],
     videos: [
       { id: '1kdVWgIe8I6ZJDsvaY4ERNLPvzTVB2WDh', alt: 'Vaseline Gluta-Hya motion reel' },
