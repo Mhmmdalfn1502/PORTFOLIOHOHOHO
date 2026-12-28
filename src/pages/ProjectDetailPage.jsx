@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Plus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Columns2, Play, Plus, Rows3 } from 'lucide-react'
 import { PROJECTS } from '../data/projects'
 import { useTransition } from '../context/TransitionContext'
 import { RevealText } from '../components/motion/RevealText'
@@ -11,6 +11,7 @@ import { ContactBand } from '../sections/ContactBand'
 export default function ProjectDetailPage() {
   const { slug } = useParams()
   const { navigateTo, openLightbox, setCursorState } = useTransition()
+  const [deckView, setDeckView] = useState('spread')
 
   const idx = PROJECTS.findIndex((p) => p.slug === slug)
   const project = idx >= 0 ? PROJECTS[idx] : null
@@ -181,9 +182,102 @@ export default function ProjectDetailPage() {
       <section className="relative bg-[#0B0A0F] py-20 md:py-28">
         <HairlineGrid variant="dark" />
         <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
+          {/* Sequential Proposal Deck (strict 01 -> N horizontal reading order) */}
+          {project.proposalSlides?.length > 0 && (
+            <div className="mb-20 md:mb-28">
+              <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
+                <div>
+                  <p className="font-index text-[#7976EB]">
+                    Design Proposal Deck (01 — {String(project.proposalSlides.length).padStart(2, '0')})
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-index hidden text-[#858391] sm:inline">
+                    Click any slide to inspect full size
+                  </span>
+                  <div className="inline-flex border border-white/15 bg-[#14131A]">
+                    <button
+                      type="button"
+                      onClick={() => setDeckView('spread')}
+                      aria-pressed={deckView === 'spread'}
+                      onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
+                      onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                      className={`font-index inline-flex h-8 items-center gap-1.5 px-3 transition-colors ${
+                        deckView === 'spread'
+                          ? 'bg-[#2824DC] text-white'
+                          : 'text-[#ABA9B5] hover:text-white'
+                      }`}
+                    >
+                      <Columns2 className="h-3.5 w-3.5" />
+                      <span>Spread</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeckView('stack')}
+                      aria-pressed={deckView === 'stack'}
+                      onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
+                      onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                      className={`font-index inline-flex h-8 items-center gap-1.5 px-3 transition-colors ${
+                        deckView === 'stack'
+                          ? 'bg-[#2824DC] text-white'
+                          : 'text-[#ABA9B5] hover:text-white'
+                      }`}
+                    >
+                      <Rows3 className="h-3.5 w-3.5" />
+                      <span>Slides</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className={
+                  deckView === 'spread'
+                    ? 'grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8'
+                    : 'mx-auto flex max-w-5xl flex-col gap-8'
+                }
+              >
+                {project.proposalSlides.map((slide, i) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() =>
+                      openLightbox({
+                        title: `${project.title} — Design Proposal`,
+                        images: project.proposalSlides,
+                        index: i,
+                      })
+                    }
+                    onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
+                    onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
+                    className="group block w-full overflow-hidden border border-white/12 bg-[#14131A] text-left transition-colors hover:border-[#7976EB]/60"
+                  >
+                    <div className="aspect-[16/9] w-full overflow-hidden bg-[#14131A]">
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        loading={i < 4 ? 'eager' : 'lazy'}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-4 border-t border-white/10 px-4 py-3">
+                      <span className="font-index text-[#7976EB]">
+                        {String(i + 1).padStart(2, '0')} / {String(project.proposalSlides.length).padStart(2, '0')}
+                      </span>
+                      <span className="truncate text-xs font-medium text-[#ABA9B5] transition-colors group-hover:text-white">
+                        {slide.label}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="mb-10 flex items-center justify-between border-b border-white/12 pb-5">
             <p className="font-index text-[#7976EB]">
-              Visual Plates ({String(project.images.length).padStart(2, '0')})
+              {project.proposalSlides?.length ? 'Event Campaign Visual' : 'Visual Plates'} (
+              {String(project.images.length).padStart(2, '0')})
             </p>
             <span className="font-index text-[#858391]">Click any image to inspect full size</span>
           </div>
