@@ -67,11 +67,15 @@ export function ContactModal() {
         type="button"
         aria-label="Close contact dialog"
         onClick={closeContact}
-        className="absolute inset-0 bg-[#0B0A0F]/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#0B0A0F]/75 backdrop-blur-md"
       />
 
-      {/* Panel */}
-      <div className="relative z-10 w-full max-w-2xl border border-white/15 bg-[#121117] p-7 text-[#F7F6F2] shadow-2xl sm:p-10">
+      {/* Panel — seamless translucent liquid glass */}
+      <div className="liquid-glass-card relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl p-7 text-[#F7F6F2] sm:p-10">
+        <div
+          aria-hidden="true"
+          className="liquid-orb-a pointer-events-none absolute -right-20 -top-20 h-64 w-64 bg-gradient-to-bl from-[#2824DC]/40 via-[#7976EB]/25 to-transparent blur-[80px]"
+        />
         <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-6">
           <div>
             <p className="font-index text-[#7976EB]">Get in touch</p>
@@ -86,7 +90,7 @@ export function ContactModal() {
             type="button"
             onClick={closeContact}
             aria-label="Close contact dialog"
-            className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 text-[#ABA9B5] transition-colors hover:border-white/40 hover:text-white"
+            className="liquid-glass-pill flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#ABA9B5] transition-colors hover:border-white/30 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -172,7 +176,7 @@ export function ContactModal() {
             <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center gap-2 bg-[#2824DC] px-7 text-sm font-medium text-white transition-colors hover:bg-[#3A36F0]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#2824DC] px-7 text-sm font-medium text-white shadow-[0_10px_30px_rgba(40,36,220,0.4)] transition-colors hover:bg-[#3A36F0]"
               >
                 <span>Open in Email App</span>
                 <ArrowUpRight className="h-4 w-4" />

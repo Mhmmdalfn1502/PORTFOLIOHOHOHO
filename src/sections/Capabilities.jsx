@@ -14,9 +14,15 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="relative bg-[#17151D] py-24 text-[#F7F6F2] md:py-36"
+      className="relative overflow-x-clip bg-[#17151D] py-24 text-[#F7F6F2] md:py-36"
     >
       <HairlineGrid variant="dark" />
+
+      {/* Ambient liquid cobalt/indigo orbs behind frosted capabilities cards */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="liquid-orb-a absolute -left-[10%] top-[14%] h-[38vw] max-h-[480px] w-[38vw] max-w-[480px] bg-gradient-to-tr from-[#2824DC]/40 via-[#5B57F5]/26 to-transparent blur-[110px]" />
+        <div className="liquid-orb-b absolute -right-[8%] bottom-[16%] h-[34vw] max-h-[440px] w-[34vw] max-w-[440px] bg-gradient-to-bl from-[#7976EB]/32 via-[#2824DC]/28 to-transparent blur-[110px]" />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
         {/* Top index */}
@@ -46,17 +52,17 @@ export function Capabilities() {
             </p>
           </div>
 
-          <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
+          <div className="space-y-4 lg:col-span-7">
             {CAPABILITIES.map((cap) => (
               <div
                 key={cap.index}
-                className="grid gap-4 py-8 sm:grid-cols-12 sm:items-baseline"
+                className="liquid-glass-card grid gap-4 rounded-3xl p-7 sm:grid-cols-12 sm:items-baseline sm:p-8"
               >
-                <span className="font-index text-[#7976EB] sm:col-span-2">{cap.index}</span>
+                <span className="font-index text-[#A8A6FF] sm:col-span-2">{cap.index}</span>
                 <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white sm:col-span-4">
                   {cap.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#ABA9B5] sm:col-span-6">
+                <p className="text-sm leading-relaxed text-[#C8C7D6] sm:col-span-6">
                   {cap.description}
                 </p>
               </div>
@@ -64,46 +70,46 @@ export function Capabilities() {
           </div>
         </div>
 
-        {/* Metrics row (real counts, no fake mid-count jumps) */}
-        <div className="mt-20 grid gap-10 border-t border-white/12 pt-14 sm:grid-cols-3">
+        {/* Metrics row (real counts, translucent liquid glass) */}
+        <div className="mt-16 grid gap-5 sm:grid-cols-3">
           {stats.map((item) => (
-            <div key={item.label}>
+            <div key={item.label} className="liquid-glass-card rounded-3xl p-7 sm:p-9">
               <p className="display-tight text-6xl font-semibold text-white sm:text-7xl">
                 {item.value}
               </p>
-              <p className="font-index mt-3 text-[#7976EB]">{item.label}</p>
+              <p className="font-index mt-3 text-[#A8A6FF]">{item.label}</p>
             </div>
           ))}
         </div>
 
         {/* Education & Recognition (from real CV & Figma) */}
-        <div className="mt-20 grid gap-12 border-t border-white/12 pt-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="font-index text-[#7976EB]">Education</p>
+        <div className="mt-16 grid gap-6 lg:grid-cols-12">
+          <div className="liquid-glass-card rounded-3xl p-7 sm:p-9 lg:col-span-5">
+            <p className="font-index text-[#A8A6FF]">Education</p>
             <div className="mt-6 space-y-6">
               {EDUCATION.map((edu) => (
-                <div key={edu.institution} className="border-b border-white/10 pb-6">
+                <div key={edu.institution} className="border-b border-white/[0.08] pb-6 last:border-b-0 last:pb-0">
                   <span className="font-index text-[#858391]">{edu.period}</span>
                   <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">
                     {edu.institution}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#ABA9B5]">{edu.detail}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#C8C7D6]">{edu.detail}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <p className="font-index text-[#7976EB]">Awards, Speaking &amp; Certifications</p>
-            <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          <div className="liquid-glass-card rounded-3xl p-7 sm:p-9 lg:col-span-7">
+            <p className="font-index text-[#A8A6FF]">Awards, Speaking &amp; Certifications</p>
+            <ul className="mt-6 divide-y divide-white/[0.08]">
               {RECOGNITION.map((rec) => (
                 <li
                   key={rec.title}
-                  className="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                  className="grid gap-1.5 py-4 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-4"
                 >
                   <span className="font-index text-[#858391] sm:col-span-2">{rec.year}</span>
                   <span className="text-sm font-medium text-white sm:col-span-6">{rec.title}</span>
-                  <span className="text-xs text-[#ABA9B5] sm:col-span-4 sm:text-right">
+                  <span className="text-xs text-[#C8C7D6] sm:col-span-4 sm:text-right">
                     {rec.issuer}
                   </span>
                 </li>
@@ -112,20 +118,20 @@ export function Capabilities() {
           </div>
         </div>
 
-        {/* Clean editorial toolkit row */}
-        <div className="mt-20 border-t border-white/12 pt-10">
+        {/* Clean editorial toolkit row — liquid glass pills */}
+        <div className="mt-20 border-t border-white/10 pt-10">
           <p className="font-index mb-6 text-[#858391]">Design Toolkit</p>
           <div className="marquee-wrap overflow-hidden">
-            <div className="marquee-track items-center gap-12">
+            <div className="marquee-track items-center gap-4">
               {[...TOOLKIT, ...TOOLKIT, ...TOOLKIT].map((tool, i) => (
-                <div key={`${tool.name}-${i}`} className="flex shrink-0 items-baseline gap-2.5">
-                  <span className="text-xl font-medium tracking-[-0.02em] text-[#F7F6F2]/90">
+                <div
+                  key={`${tool.name}-${i}`}
+                  className="liquid-glass-pill flex shrink-0 items-baseline gap-2.5 rounded-full border border-white/[0.08] px-5 py-2.5"
+                >
+                  <span className="text-base font-medium tracking-[-0.02em] text-[#F7F6F2]/95">
                     {tool.name}
                   </span>
-                  <span className="font-index text-[#7976EB]">{tool.category}</span>
-                  <span aria-hidden="true" className="ml-8 text-white/20">
-                    +
-                  </span>
+                  <span className="font-index text-[#A8A6FF]">{tool.category}</span>
                 </div>
               ))}
             </div>

@@ -27,8 +27,14 @@ export default function WorkArchivePage() {
 
   return (
     <main className="bg-[#0B0A0F] text-[#F7F6F2]">
-      <section className="relative pb-28 pt-36 md:pt-44">
+      <section className="relative overflow-x-clip pb-28 pt-36 md:pt-44">
         <HairlineGrid variant="dark" />
+
+        {/* Ambient morphing liquid orbs behind archive page */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="liquid-orb-a absolute -left-[10%] top-[4%] h-[36vw] max-h-[480px] w-[36vw] max-w-[480px] bg-gradient-to-tr from-[#2824DC]/42 via-[#5B57F5]/28 to-transparent blur-[110px]" />
+          <div className="liquid-orb-b absolute -right-[8%] top-[28%] h-[34vw] max-h-[440px] w-[34vw] max-w-[440px] bg-gradient-to-bl from-[#7976EB]/30 via-[#2824DC]/26 to-transparent blur-[110px]" />
+        </div>
 
         <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
           {/* Header */}
@@ -68,10 +74,10 @@ export default function WorkArchivePage() {
                     onClick={() => setFilter(group)}
                     onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                     onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                    className={`font-index h-9 px-3.5 transition-colors ${
+                    className={`font-index liquid-glass-pill h-9 rounded-full border px-4 transition-all duration-300 ${
                       active
-                        ? 'bg-[#2824DC] text-white'
-                        : 'border border-white/15 text-[#ABA9B5] hover:border-white/40 hover:text-white'
+                        ? 'border-[#9896F5]/55 bg-[#2824DC]/45 text-white shadow-[0_0_24px_rgba(40,36,220,0.35)]'
+                        : 'border-white/[0.08] text-[#ABA9B5] hover:border-white/20 hover:text-white'
                     }`}
                   >
                     {group} ({count})
@@ -85,10 +91,10 @@ export default function WorkArchivePage() {
                 type="button"
                 aria-label="Grid view"
                 onClick={() => setView('grid')}
-                className={`flex h-9 w-9 items-center justify-center border transition-colors ${
+                className={`liquid-glass-pill flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
                   view === 'grid'
-                    ? 'border-[#7976EB] bg-[#2824DC]/20 text-white'
-                    : 'border-white/15 text-[#ABA9B5] hover:text-white'
+                    ? 'border-[#9896F5]/55 bg-[#2824DC]/35 text-white'
+                    : 'border-white/[0.08] text-[#ABA9B5] hover:text-white'
                 }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -97,10 +103,10 @@ export default function WorkArchivePage() {
                 type="button"
                 aria-label="Index list view"
                 onClick={() => setView('index')}
-                className={`flex h-9 w-9 items-center justify-center border transition-colors ${
+                className={`liquid-glass-pill flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
                   view === 'index'
-                    ? 'border-[#7976EB] bg-[#2824DC]/20 text-white'
-                    : 'border-white/15 text-[#ABA9B5] hover:text-white'
+                    ? 'border-[#9896F5]/55 bg-[#2824DC]/35 text-white'
+                    : 'border-white/[0.08] text-[#ABA9B5] hover:text-white'
                 }`}
               >
                 <List className="h-4 w-4" />
@@ -126,7 +132,7 @@ export default function WorkArchivePage() {
                   className="group block"
                 >
                   <div
-                    className={`relative aspect-[4/3] overflow-hidden border border-white/10 ${
+                    className={`relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/[0.09] transition-all duration-500 group-hover:ring-[#7976EB]/45 ${
                       project.coverFit === 'logo' ? 'bg-white' : 'bg-[#14131A]'
                     }`}
                   >
@@ -141,11 +147,11 @@ export default function WorkArchivePage() {
                       }`}
                     />
                     {project.type === 'case-study' && (
-                      <span className="font-index absolute left-3 top-3 bg-[#2824DC] px-2.5 py-1 text-white">
+                      <span className="font-index absolute left-3 top-3 rounded-full bg-[#2824DC]/85 px-3 py-1 text-white backdrop-blur-md">
                         Case Study
                       </span>
                     )}
-                    <span className="font-index badge-obsidian absolute bottom-3 right-3 px-2 py-1 text-white">
+                    <span className="font-index badge-obsidian absolute bottom-3 right-3 rounded-full px-2.5 py-1 text-white backdrop-blur-md">
                       {project.proposalSlides?.length
                         ? `${project.proposalSlides.length} slides · ${project.images.length} ${project.images.length === 1 ? 'img' : 'imgs'}`
                         : `${project.images.length} ${project.images.length === 1 ? 'img' : 'imgs'}${project.videos?.length ? ` · ${project.videos.length} reels` : ''}`}

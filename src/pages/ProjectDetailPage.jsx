@@ -48,8 +48,12 @@ export default function ProjectDetailPage() {
   return (
     <main className="bg-[#0B0A0F] text-[#F7F6F2]">
       {/* Hero header */}
-      <section className="relative border-b border-white/12 pb-16 pt-32 md:pb-20 md:pt-40">
+      <section className="relative overflow-x-clip border-b border-white/10 pb-16 pt-32 md:pb-20 md:pt-40">
         <HairlineGrid variant="dark" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="liquid-orb-a absolute -right-[8%] top-[6%] h-[34vw] max-h-[420px] w-[34vw] max-w-[420px] bg-gradient-to-bl from-[#2824DC]/45 via-[#5B57F5]/26 to-transparent blur-[105px]" />
+          <div className="liquid-orb-b absolute -left-[10%] bottom-[-10%] h-[28vw] max-h-[340px] w-[28vw] max-w-[340px] bg-gradient-to-tr from-[#7976EB]/26 via-[#2824DC]/20 to-transparent blur-[95px]" />
+        </div>
         <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-6">
             <a
@@ -96,7 +100,7 @@ export default function ProjectDetailPage() {
                   rel="noreferrer noopener"
                   onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                   onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                  className="group inline-flex h-11 items-center gap-2.5 bg-[#2824DC] px-6 text-sm font-medium text-white transition-colors hover:bg-[#3A36F0]"
+                  className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#2824DC] px-6 text-sm font-medium text-white shadow-[0_10px_30px_rgba(40,36,220,0.4)] transition-colors hover:bg-[#3A36F0]"
                 >
                   <RollingText>View Live Project</RollingText>
                   <ArrowUpRight className="h-4 w-4" />
@@ -107,10 +111,14 @@ export default function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* Case Study Editorial Body (only for the 3 flagship UI/UX projects with real copy) */}
+      {/* Case Study Editorial Body (only for flagship UI/UX projects with real copy) */}
       {isCaseStudy && (
-        <section className="relative bg-[#F7F6F2] py-20 text-[#17151D] md:py-28">
+        <section className="relative overflow-x-clip bg-[#F7F6F2] py-20 text-[#17151D] md:py-28">
           <HairlineGrid variant="light" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="liquid-orb-a absolute -right-[8%] top-[8%] h-[32vw] max-h-[420px] w-[32vw] max-w-[420px] bg-gradient-to-bl from-[#2824DC]/14 via-[#7976EB]/14 to-transparent blur-[95px]" />
+            <div className="liquid-orb-b absolute -left-[8%] bottom-[8%] h-[28vw] max-h-[360px] w-[28vw] max-w-[360px] bg-gradient-to-tr from-[#C9C8F6]/24 via-[#7976EB]/12 to-transparent blur-[95px]" />
+          </div>
           <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -150,7 +158,7 @@ export default function ProjectDetailPage() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {project.caseStudy.userFlow.map((step, i) => (
                     <div key={step} className="flex items-center gap-3">
-                      <span className="border border-[var(--line-light-strong)] bg-white px-4 py-2 text-sm font-medium text-[#17151D]">
+                      <span className="liquid-glass-light rounded-full px-5 py-2.5 text-sm font-medium text-[#17151D]">
                         {step}
                       </span>
                       {i < project.caseStudy.userFlow.length - 1 && (
@@ -163,9 +171,9 @@ export default function ProjectDetailPage() {
             )}
 
             {project.caseStudy.highlights && (
-              <div className="mt-16 grid gap-6 border-t border-[var(--line-light)] pt-12 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-16 grid gap-5 pt-4 sm:grid-cols-2 lg:grid-cols-4">
                 {project.caseStudy.highlights.map((h) => (
-                  <div key={h.number}>
+                  <div key={h.number} className="liquid-glass-light rounded-2xl p-6">
                     <span className="font-index text-[#2824DC]">{h.number}</span>
                     <p className="mt-2.5 text-base font-medium leading-snug text-[#17151D]">
                       {h.text}
@@ -179,8 +187,12 @@ export default function ProjectDetailPage() {
       )}
 
       {/* Visual Gallery Plates (click any plate to zoom in Lightbox) */}
-      <section className="relative bg-[#0B0A0F] py-20 md:py-28">
+      <section className="relative overflow-x-clip bg-[#0B0A0F] py-20 md:py-28">
         <HairlineGrid variant="dark" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="liquid-orb-b absolute -left-[10%] top-[12%] h-[34vw] max-h-[440px] w-[34vw] max-w-[440px] bg-gradient-to-tr from-[#2824DC]/32 via-[#5B57F5]/20 to-transparent blur-[110px]" />
+          <div className="liquid-orb-a absolute -right-[8%] bottom-[14%] h-[32vw] max-h-[420px] w-[32vw] max-w-[420px] bg-gradient-to-bl from-[#7976EB]/26 via-[#2824DC]/22 to-transparent blur-[110px]" />
+        </div>
         <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
           {/* Sequential Proposal Deck (strict 01 -> N horizontal reading order) */}
           {project.proposalSlides?.length > 0 && (
@@ -195,14 +207,14 @@ export default function ProjectDetailPage() {
                   <span className="font-index hidden text-[#858391] sm:inline">
                     Click any slide to inspect full size
                   </span>
-                  <div className="inline-flex border border-white/15 bg-[#14131A]">
+                  <div className="liquid-glass-pill inline-flex rounded-full border border-white/[0.10] p-1">
                     <button
                       type="button"
                       onClick={() => setDeckView('spread')}
                       aria-pressed={deckView === 'spread'}
                       onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                       onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                      className={`font-index inline-flex h-8 items-center gap-1.5 px-3 transition-colors ${
+                      className={`font-index inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 transition-colors ${
                         deckView === 'spread'
                           ? 'bg-[#2824DC] text-white'
                           : 'text-[#ABA9B5] hover:text-white'
@@ -217,7 +229,7 @@ export default function ProjectDetailPage() {
                       aria-pressed={deckView === 'stack'}
                       onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                       onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                      className={`font-index inline-flex h-8 items-center gap-1.5 px-3 transition-colors ${
+                      className={`font-index inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 transition-colors ${
                         deckView === 'stack'
                           ? 'bg-[#2824DC] text-white'
                           : 'text-[#ABA9B5] hover:text-white'
@@ -250,7 +262,7 @@ export default function ProjectDetailPage() {
                     }
                     onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
                     onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                    className="group block w-full overflow-hidden border border-white/12 bg-[#14131A] text-left transition-colors hover:border-[#7976EB]/60"
+                    className="group liquid-glass-card block w-full overflow-hidden rounded-2xl text-left transition-transform duration-500 ease-out hover:-translate-y-0.5"
                   >
                     <div className="aspect-[16/9] w-full overflow-hidden bg-[#14131A]">
                       <img
@@ -297,7 +309,7 @@ export default function ProjectDetailPage() {
                   }
                   onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
                   onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                  className="group relative mb-6 block w-full break-inside-avoid overflow-hidden border border-white/12 bg-[#14131A] text-left md:mb-8"
+                  className="group relative mb-6 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-[#14131A] text-left ring-1 ring-white/[0.08] md:mb-8"
                 >
                   <img
                     src={img.src}
@@ -329,7 +341,7 @@ export default function ProjectDetailPage() {
                     }
                     onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
                     onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                    className={`group relative overflow-hidden border border-white/12 bg-[#14131A] text-left ${
+                    className={`group relative overflow-hidden rounded-2xl bg-[#14131A] text-left ring-1 ring-white/[0.08] ${
                       spanFull ? 'md:col-span-2' : ''
                     }`}
                   >
@@ -369,7 +381,7 @@ export default function ProjectDetailPage() {
                     }
                     onMouseEnter={() => setCursorState({ mode: 'view', label: 'Play' })}
                     onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                    className="group relative aspect-[9/16] w-full overflow-hidden border border-white/12 bg-[#14131A] text-left"
+                    className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-[#14131A] text-left ring-1 ring-white/[0.08]"
                   >
                     <img
                       src={video.poster}
@@ -412,7 +424,7 @@ export default function ProjectDetailPage() {
                 }}
                 onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                 onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                className="group flex flex-col border border-white/12 p-6 transition-colors hover:border-[#7976EB] sm:p-8"
+                className="group liquid-glass-card flex flex-col rounded-2xl p-6 transition-transform duration-500 hover:-translate-y-0.5 sm:p-8"
               >
                 <span className="font-index flex items-center gap-2 text-[#858391]">
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
@@ -433,7 +445,7 @@ export default function ProjectDetailPage() {
                 }}
                 onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                 onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                className="group flex flex-col border border-white/12 p-6 text-left transition-colors hover:border-[#7976EB] sm:items-end sm:p-8 sm:text-right"
+                className="group liquid-glass-card flex flex-col rounded-2xl p-6 text-left transition-transform duration-500 hover:-translate-y-0.5 sm:items-end sm:p-8 sm:text-right"
               >
                 <span className="font-index flex items-center gap-2 text-[#858391]">
                   <span>Next · {nextProject.index}</span>
