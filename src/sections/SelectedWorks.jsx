@@ -490,12 +490,12 @@ export function SelectedWorks() {
                   data-stack-card
                   onMouseMove={handleCardPointerMove}
                   style={{ zIndex: idx + 1 }}
-                  className="group liquid-glass-card sticky top-20 overflow-hidden rounded-2xl border border-white/18 will-change-transform motion-safe:md:absolute motion-safe:md:inset-0 motion-safe:md:top-0"
+                  className="group liquid-glass-card sticky top-20 overflow-hidden rounded-3xl will-change-transform motion-safe:md:absolute motion-safe:md:inset-0 motion-safe:md:top-0"
                 >
                   {/* Soft colored glass refraction wash */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tintClass}`}
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tintClass} opacity-75`}
                   />
 
                   {/* Interactive cursor-reactive liquid specular highlight */}
@@ -503,7 +503,7 @@ export function SelectedWorks() {
                     aria-hidden="true"
                     style={{
                       background:
-                        'radial-gradient(560px circle at var(--mx, 50%) var(--my, 35%), rgba(190, 188, 255, 0.16), rgba(40, 36, 220, 0.06) 42%, transparent 72%)',
+                        'radial-gradient(560px circle at var(--mx, 50%) var(--my, 35%), rgba(190, 188, 255, 0.14), rgba(40, 36, 220, 0.05) 42%, transparent 72%)',
                     }}
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
@@ -515,12 +515,6 @@ export function SelectedWorks() {
                     className="liquid-sheen pointer-events-none absolute -inset-y-8 -left-1/2 z-20 w-[75%] will-change-transform"
                   />
 
-                  {/* Crisp luminous top glass rim */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-6 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
-                  />
-
                   {/* Subtle translucent veil applied when next liquid glass card overlays this card */}
                   <div
                     data-stack-dim
@@ -528,16 +522,16 @@ export function SelectedWorks() {
                     className="pointer-events-none absolute inset-0 z-30 bg-[#090814] opacity-0"
                   />
 
-                  {/* Card Inner Grid */}
-                  <div className="relative z-10 grid h-full gap-6 p-5 sm:p-7 md:grid-cols-12 md:items-center md:gap-10 md:p-10 lg:p-12">
-                    {/* Visual plate framed in translucent glass bezel */}
+                  {/* Card Inner Grid (generous inset keeps text & image cleanly inside feathered mask) */}
+                  <div className="relative z-10 grid h-full gap-6 p-7 sm:p-9 md:grid-cols-12 md:items-center md:gap-10 md:px-14 md:py-12 lg:px-16 lg:py-14">
+                    {/* Visual plate */}
                     <div className={`md:col-span-7 ${reverse ? 'md:order-2' : ''}`}>
                       <a
                         href={`/work/${project.slug}`}
                         onClick={(e) => openProject(e, project)}
                         onMouseEnter={() => setCursorState({ mode: 'view', label: 'Case' })}
                         onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                        className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/18 bg-[#0B0A0F]/60 shadow-[0_18px_50px_rgba(0,0,0,0.45)] md:max-h-[58vh]"
+                        className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#0B0A0F]/45 ring-1 ring-white/[0.08] md:max-h-[54vh]"
                       >
                         <img
                           data-stack-img
