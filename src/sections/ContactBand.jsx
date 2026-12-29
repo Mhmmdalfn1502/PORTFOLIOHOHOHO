@@ -16,12 +16,6 @@ export function ContactBand() {
     >
       <HairlineGrid variant="cobalt" />
 
-      {/* Morphing translucent liquid orbs flowing across the cobalt band */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="liquid-orb-a absolute -left-[10%] top-[10%] h-[40vw] max-h-[520px] w-[40vw] max-w-[520px] bg-gradient-to-tr from-[#0B0A38]/45 via-[#524EF2]/40 to-[#C9C8F6]/22 blur-[100px]" />
-        <div className="liquid-orb-b absolute right-[6%] -bottom-[12%] h-[36vw] max-h-[460px] w-[36vw] max-w-[460px] bg-gradient-to-tl from-[#E8E7FF]/22 via-[#7976EB]/30 to-transparent blur-[95px]" />
-      </div>
-
       {/* Subtle oversized architectural puzzle watermark */}
       <img
         src="/brand/mark-white.png"
@@ -62,7 +56,7 @@ export function ContactBand() {
                 onClick={openContact}
                 onMouseEnter={() => setCursorState({ mode: 'pointer', label: '' })}
                 onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                className="group inline-flex h-13 items-center gap-3 rounded-full bg-[#F7F6F2] px-8 text-sm font-semibold text-[#17151D] shadow-[0_14px_40px_rgba(10,8,50,0.3)] transition-colors hover:bg-white"
+                className="group inline-flex h-13 items-center gap-3 bg-[#F7F6F2] px-8 text-sm font-semibold text-[#17151D] transition-colors hover:bg-white"
               >
                 <RollingText>Start a Conversation</RollingText>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -79,7 +73,7 @@ export function ContactBand() {
             </div>
           </div>
 
-          <div className="liquid-glass-cobalt rounded-3xl p-7 sm:p-9 lg:col-span-4">
+          <div className="border-t border-white/20 pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <p className="font-index text-white/75">Direct Line</p>
             <a
               href={PROFILE.phoneHref}

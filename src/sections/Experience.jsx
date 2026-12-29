@@ -13,15 +13,9 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative overflow-x-clip border-t border-[var(--line-light)] bg-[#F7F6F2] py-24 text-[#17151D] md:py-36"
+      className="relative border-t border-[var(--line-light)] bg-[#F7F6F2] py-24 text-[#17151D] md:py-36"
     >
       <HairlineGrid variant="light" />
-
-      {/* Subtle morphing liquid atmosphere behind the detail panel */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="liquid-orb-b absolute -right-[6%] top-[22%] h-[36vw] max-h-[460px] w-[36vw] max-w-[460px] bg-gradient-to-tl from-[#2824DC]/16 via-[#7976EB]/14 to-transparent blur-[100px]" />
-        <div className="liquid-orb-a absolute left-[28%] bottom-[4%] h-[26vw] max-h-[340px] w-[26vw] max-w-[340px] bg-gradient-to-tr from-[#C9C8F6]/24 via-[#7976EB]/12 to-transparent blur-[90px]" />
-      </div>
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
         {/* Heading */}
@@ -97,9 +91,9 @@ export function Experience() {
             })}
           </div>
 
-          {/* Active detail panel — translucent frosted liquid glass */}
+          {/* Active detail panel */}
           <div className="lg:col-span-6" role="tabpanel" aria-live="polite">
-            <div className="liquid-glass-light rounded-3xl p-7 sm:p-9">
+            <div className="border border-[var(--line-light)] bg-[#FFFFFF] p-7 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-light)] pb-5">
                 <div>
                   <span className="font-index text-[#2824DC]">
@@ -109,7 +103,7 @@ export function Experience() {
                     {active.company}
                   </h3>
                 </div>
-                <span className="font-index rounded-full bg-white/60 px-3.5 py-1.5 text-[var(--on-light-muted)] ring-1 ring-[#17151D]/[0.07] backdrop-blur-md">
+                <span className="font-index border border-[var(--line-light)] px-3 py-1.5 text-[var(--on-light-muted)]">
                   {active.period}
                 </span>
               </div>
@@ -158,7 +152,7 @@ export function Experience() {
                         }
                         onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
                         onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                        className="group relative aspect-square overflow-hidden rounded-xl bg-[#EFEEE8] ring-1 ring-[#17151D]/[0.07]"
+                        className="group relative aspect-square overflow-hidden border border-[var(--line-light)] bg-[#EFEEE8]"
                       >
                         <img
                           src={src}

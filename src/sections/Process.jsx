@@ -61,15 +61,9 @@ export function Process() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative overflow-x-clip border-t border-[var(--line-light)] bg-[#F7F6F2] py-24 text-[#17151D] md:py-36"
+      className="relative border-t border-[var(--line-light)] bg-[#F7F6F2] py-24 text-[#17151D] md:py-36"
     >
       <HairlineGrid variant="light" />
-
-      {/* Subtle ambient cobalt-mist orbs behind glass process steps */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="liquid-orb-a absolute left-[12%] top-[28%] h-[30vw] max-h-[380px] w-[30vw] max-w-[380px] bg-gradient-to-tr from-[#2824DC]/14 via-[#7976EB]/14 to-transparent blur-[95px]" />
-        <div className="liquid-orb-b absolute right-[8%] bottom-[12%] h-[28vw] max-h-[360px] w-[28vw] max-w-[360px] bg-gradient-to-bl from-[#7976EB]/16 via-[#C9C8F6]/22 to-transparent blur-[95px]" />
-      </div>
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
@@ -98,14 +92,10 @@ export function Process() {
           />
         </div>
 
-        {/* 5-step process grid — seamless light liquid glass cards */}
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {/* 5-step process grid */}
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           {PROCESS_STEPS.map((step) => (
-            <article
-              key={step.index}
-              data-process-step
-              className="liquid-glass-light flex flex-col rounded-2xl p-6 transition-transform duration-500 ease-out hover:-translate-y-1"
-            >
+            <article key={step.index} data-process-step className="flex flex-col">
               <span className="font-index text-[#2824DC]">{step.index}</span>
               <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-[#17151D]">
                 {step.title}

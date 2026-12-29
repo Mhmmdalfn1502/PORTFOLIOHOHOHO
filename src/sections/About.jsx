@@ -43,15 +43,9 @@ export function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative overflow-x-clip bg-[#F7F6F2] py-24 text-[#17151D] md:py-36"
+      className="relative bg-[#F7F6F2] py-24 text-[#17151D] md:py-36"
     >
       <HairlineGrid variant="light" />
-
-      {/* Ambient liquid mist orbs behind light glass surfaces */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="liquid-orb-a absolute -right-[8%] top-[10%] h-[34vw] max-h-[440px] w-[34vw] max-w-[440px] bg-gradient-to-bl from-[#2824DC]/16 via-[#7976EB]/14 to-transparent blur-[95px]" />
-        <div className="liquid-orb-b absolute -left-[10%] bottom-[8%] h-[30vw] max-h-[380px] w-[30vw] max-w-[380px] bg-gradient-to-tr from-[#7976EB]/14 via-[#C9C8F6]/22 to-transparent blur-[95px]" />
-      </div>
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-[var(--gutter)]">
         {/* Top index bar */}
@@ -69,7 +63,7 @@ export function About() {
         <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-16">
           {/* Portrait plate — clean, zero stray pills */}
           <div className="md:col-span-5 lg:col-span-4">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-[#E7E5DE] ring-1 ring-[#17151D]/[0.08] shadow-[0_24px_64px_-24px_rgba(40,36,220,0.16)]">
+            <div className="relative aspect-[3/4] overflow-hidden border border-[var(--line-light)] bg-[#E7E5DE]">
               <img
                 ref={portraitRef}
                 src={PROFILE.portraitUrl}
@@ -101,21 +95,21 @@ export function About() {
                 ))}
               </div>
 
-              {/* Authentic personal philosophy quote in translucent liquid glass */}
-              <blockquote className="liquid-glass-light mt-12 rounded-3xl p-7 sm:p-9">
+              {/* Authentic personal philosophy quote from Figma PORTFOLIO.2.0 */}
+              <blockquote className="mt-12 border-l-2 border-[#2824DC] pl-6">
                 <p className="font-editorial text-3xl leading-[1.2] text-[#17151D] sm:text-4xl">
                   &ldquo;{PROFILE.quote}&rdquo;
                 </p>
-                <footer className="font-index mt-3 text-[#2824DC]">
+                <footer className="font-index mt-3 text-[var(--on-light-subtle)]">
                   — {PROFILE.name}
                 </footer>
               </blockquote>
             </div>
 
             {/* Metadata ledger */}
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <div className="mt-14 grid gap-6 border-t border-[var(--line-light)] pt-7 sm:grid-cols-3">
               {PROFILE.meta.map((item) => (
-                <div key={item.label} className="liquid-glass-light rounded-2xl p-5">
+                <div key={item.label}>
                   <p className="font-index text-[var(--on-light-subtle)]">{item.label}</p>
                   <p className="mt-2 text-base font-medium leading-snug text-[#17151D]">
                     {item.value}
