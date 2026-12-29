@@ -429,7 +429,7 @@ export const PROJECTS = [
     categoryLabel: 'Web Design · UI/UX Design',
     filterGroup: 'UI/UX',
     type: 'case-study',
-    featured: true,
+    featured: false,
     year: '2026',
     role: 'UI/UX Designer',
     platform: 'Web · Multi-Language',
