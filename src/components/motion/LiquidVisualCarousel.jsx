@@ -108,7 +108,7 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
   const cardH = H - padY * 2
   const cardW = Math.round(Math.min(cardH * 1.06, W * 0.42))
   const spacing = Math.round(Math.max(cardW * 1.34, W * 0.45))
-  const cornerR = Math.round(Math.min(cardW, cardH) * 0.36)
+  const cornerR = Math.round(Math.min(cardW, cardH) * 0.31)
   const bleed = 48 // extra photo bleed so liquid meniscus flares fill with crisp photo pixels
 
   // Drag / swipe handlers
@@ -235,20 +235,10 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative h-[216px] w-full select-none overflow-hidden rounded-2xl bg-[#0B0A0F] touch-pan-y sm:h-[244px]"
+        className="relative h-[228px] w-full select-none overflow-hidden rounded-2xl bg-[#0B0A0F] touch-pan-y sm:h-[256px]"
         role="region"
         aria-label={`${title} selected visuals horizontal liquid carousel`}
       >
-        {/* Subtle editorial watermark behind the center visual (echoing reference video) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden px-4"
-        >
-          <span className="truncate font-sans text-3xl font-semibold tracking-[0.18em] text-white/[0.12] uppercase sm:text-4xl">
-            {title}
-          </span>
-        </div>
-
         {/* SVG Gooey-Edge Masked Horizontal Track */}
         <svg
           width={W}
