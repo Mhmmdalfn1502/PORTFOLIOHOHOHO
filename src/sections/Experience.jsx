@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { EXPERIENCE } from '../data/experience'
 import { useTransition } from '../context/TransitionContext'
 import { RevealText } from '../components/motion/RevealText'
+import { LiquidVisualCarousel } from '../components/motion/LiquidVisualCarousel'
 import { HairlineGrid } from '../components/ui/HairlineGrid'
 
 export function Experience() {
@@ -125,45 +126,23 @@ export function Experience() {
                 ))}
               </ul>
 
-              {/* Clean, deduplicated preview grid (opens lightbox on click) */}
+              {/* Horizontal liquid-edge visual carousel (opens lightbox on center click) */}
               {active.previews?.length > 0 && (
-                <div className="mt-8 border-t border-[var(--line-light)] pt-6">
-                  <p className="font-index mb-3 text-[var(--on-light-subtle)]">
-                    Selected visuals ({active.previews.length})
-                  </p>
-                  <div
-                    className={`grid gap-3 ${
-                      active.previews.length >= 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'
-                    }`}
-                  >
-                    {active.previews.slice(0, 4).map((src, i) => (
-                      <button
-                        key={src}
-                        type="button"
-                        onClick={() =>
-                          openLightbox({
-                            title: active.company,
-                            images: active.previews.map((url, idx) => ({
-                              src: url,
-                              alt: `${active.company} work sample ${idx + 1}`,
-                            })),
-                            index: i,
-                          })
-                        }
-                        onMouseEnter={() => setCursorState({ mode: 'view', label: 'Zoom' })}
-                        onMouseLeave={() => setCursorState({ mode: 'default', label: '' })}
-                        className="group relative aspect-square overflow-hidden border border-[var(--line-light)] bg-[#EFEEE8]"
-                      >
-                        <img
-                          src={src}
-                          alt={`${active.company} work preview ${i + 1}`}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <LiquidVisualCarousel
+                  key={active.id}
+                  images={active.previews}
+                  title={active.company}
+                  onSelect={(index) =>
+                    openLightbox({
+                      title: active.company,
+                      images: active.previews.map((url, idx) => ({
+                        src: url,
+                        alt: `${active.company} work sample ${idx + 1}`,
+                      })),
+                      index,
+                    })
+                  }
+                />
               )}
             </div>
           </div>
