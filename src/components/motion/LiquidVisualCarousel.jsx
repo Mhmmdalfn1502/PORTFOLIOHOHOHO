@@ -225,6 +225,7 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
         x: visualX,
         w: visualW,
         pathD,
+        edgeProx,
         isCenter: Math.abs(rel) < 0.35,
       }
     })
@@ -289,59 +290,94 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
         role="region"
         aria-label={`${title} selected visuals horizontal liquid carousel`}
       >
-        <svg
-          width={W}
-          height={H}
-          viewBox={`0 0 ${W} ${H}`}
-          className="block h-full w-full"
+        {/* Progressive horizontal alpha fade to opacity 0 at both liquid ends */}
+        <div
+          className="h-full w-full"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 9%, #000 20%, #000 80%, rgba(0,0,0,0.45) 91%, rgba(0,0,0,0) 100%)',
+            maskImage:
+              'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 9%, #000 20%, #000 80%, rgba(0,0,0,0.45) 91%, rgba(0,0,0,0) 100%)',
+          }}
         >
-          <defs>
+          <svg
+            width={W}
+            height={H}
+            viewBox={`0 0 ${W} ${H}`}
+            className="block h-full w-full"
+          >
+            <defs>
+              {slots.map((slot) => {
+                const clipId = `liquid-clip-${uid}-${slot.slotKey + 10000}`
+                return (
+                  <clipPath key={clipId} id={clipId}>
+                    <path d={slot.pathD} />
+                  </clipPath>
+                )
+              })}
+            </defs>
+
             {slots.map((slot) => {
               const clipId = `liquid-clip-${uid}-${slot.slotKey + 10000}`
+              const slotBlur = slot.edgeProx > 0.02 ? (slot.edgeProx * 3.5).toFixed(2) : 0
               return (
-                <clipPath key={clipId} id={clipId}>
-                  <path d={slot.pathD} />
-                </clipPath>
-              )
-            })}
-          </defs>
-
-          {slots.map((slot) => {
-            const clipId = `liquid-clip-${uid}-${slot.slotKey + 10000}`
-            return (
-              <g
-                key={slot.slotKey}
-                className="cursor-pointer"
-                onClick={() => {
-                  if (dragRef.current.moved) return
-                  if (slot.isCenter) {
-                    onSelect?.(slot.imageIndex)
-                  } else {
-                    animateTo(slot.slotKey)
-                  }
-                }}
-              >
-                <g clipPath={`url(#${clipId})`}>
-                  <image
-                    href={slot.src}
-                    x={slot.x - 12}
-                    y={0}
-                    width={slot.w + 24}
-                    height={H}
-                    preserveAspectRatio="xMidYMid slice"
+                <g
+                  key={slot.slotKey}
+                  className="cursor-pointer"
+                  style={slotBlur ? { filter: `blur(${slotBlur}px)` } : undefined}
+                  onClick={() => {
+                    if (dragRef.current.moved) return
+                    if (slot.isCenter) {
+                      onSelect?.(slot.imageIndex)
+                    } else {
+                      animateTo(slot.slotKey)
+                    }
+                  }}
+                >
+                  <g clipPath={`url(#${clipId})`}>
+                    <image
+                      href={slot.src}
+                      x={slot.x - 12}
+                      y={0}
+                      width={slot.w + 24}
+                      height={H}
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                  </g>
+                  {/* Crisp subtle hairline following the exact liquid curve */}
+                  <path
+                    d={slot.pathD}
+                    fill="none"
+                    stroke="rgba(23, 21, 29, 0.12)"
+                    strokeWidth="1"
                   />
                 </g>
-                {/* Crisp subtle hairline following the exact liquid curve */}
-                <path
-                  d={slot.pathD}
-                  fill="none"
-                  stroke="rgba(23, 21, 29, 0.12)"
-                  strokeWidth="1"
-                />
-              </g>
-            )
-          })}
-        </svg>
+              )
+            })}
+          </svg>
+        </div>
+
+        {/* Progressive optical blur feather overlays at left & right liquid ends */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[22%]"
+          style={{
+            backdropFilter: 'blur(9px)',
+            WebkitBackdropFilter: 'blur(9px)',
+            WebkitMaskImage: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.6) 42%, transparent 100%)',
+            maskImage: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.6) 42%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[22%]"
+          style={{
+            backdropFilter: 'blur(9px)',
+            WebkitBackdropFilter: 'blur(9px)',
+            WebkitMaskImage: 'linear-gradient(to left, #000 0%, rgba(0,0,0,0.6) 42%, transparent 100%)',
+            maskImage: 'linear-gradient(to left, #000 0%, rgba(0,0,0,0.6) 42%, transparent 100%)',
+          }}
+        />
       </div>
 
       {/* Subtle pagination indicator below the transparent stage */}
