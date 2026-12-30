@@ -11,22 +11,70 @@ function mod(n, m) {
   return ((n % m) + m) % m
 }
 
+function smoothstep(edge0, edge1, x) {
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1)
+  return t * t * (3 - 2 * t)
+}
+
+function buildLiquidRectPath({ x, w, H, padY, W, fl, fr }) {
+  const L = x
+  const R = x + w
+  const top = padY
+  const bot = H - padY
+
+  const lEdgeX = Math.max(0, L)
+  const rEdgeX = Math.min(W, R)
+  if (rEdgeX - lEdgeX <= 4) return null
+
+  const maxSpan = Math.min(64, (rEdgeX - lEdgeX) * 0.48)
+  const lSpan = fl * maxSpan
+  const rSpan = fr * maxSpan
+
+  const lTopY = top * (1 - fl)
+  const lBotY = bot + padY * fl
+  const lNeckX = Math.min(rEdgeX - 2, lEdgeX + lSpan)
+
+  const rTopY = top * (1 - fr)
+  const rBotY = bot + padY * fr
+  const rNeckX = Math.max(lNeckX, rEdgeX - rSpan)
+
+  const parts = [
+    fl > 0.001
+      ? `M ${lEdgeX.toFixed(2)} ${lTopY.toFixed(2)} C ${(lEdgeX + lSpan * 0.42).toFixed(2)} ${lTopY.toFixed(2)}, ${(lNeckX - lSpan * 0.48).toFixed(2)} ${top.toFixed(2)}, ${lNeckX.toFixed(2)} ${top.toFixed(2)}`
+      : `M ${lEdgeX.toFixed(2)} ${top.toFixed(2)}`,
+    `L ${rNeckX.toFixed(2)} ${top.toFixed(2)}`,
+    fr > 0.001
+      ? `C ${(rNeckX + rSpan * 0.48).toFixed(2)} ${top.toFixed(2)}, ${(rEdgeX - rSpan * 0.42).toFixed(2)} ${rTopY.toFixed(2)}, ${rEdgeX.toFixed(2)} ${rTopY.toFixed(2)}`
+      : '',
+    `L ${rEdgeX.toFixed(2)} ${(fr > 0.001 ? rBotY : bot).toFixed(2)}`,
+    fr > 0.001
+      ? `C ${(rEdgeX - rSpan * 0.42).toFixed(2)} ${rBotY.toFixed(2)}, ${(rNeckX + rSpan * 0.48).toFixed(2)} ${bot.toFixed(2)}, ${rNeckX.toFixed(2)} ${bot.toFixed(2)}`
+      : '',
+    `L ${lNeckX.toFixed(2)} ${bot.toFixed(2)}`,
+    fl > 0.001
+      ? `C ${(lNeckX - lSpan * 0.48).toFixed(2)} ${bot.toFixed(2)}, ${(lEdgeX + lSpan * 0.42).toFixed(2)} ${lBotY.toFixed(2)}, ${lEdgeX.toFixed(2)} ${lBotY.toFixed(2)}`
+      : '',
+    'Z',
+  ]
+
+  return parts.filter(Boolean).join(' ')
+}
+
 export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
   const uid = useId().replace(/:/g, '')
   const wrapRef = useRef(null)
-  const offsetRef = useRef(0) // continuous track index (0, 1, 2, ...)
+  const offsetRef = useRef(0)
   const animTweenRef = useRef(null)
   const hoveredRef = useRef(false)
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0, moved: false })
 
-  const [size, setSize] = useState({ width: 560, height: 224 })
+  const [size, setSize] = useState({ width: 560, height: 228 })
   const [renderOffset, setRenderOffset] = useState(0)
   const [activeIdx, setActiveIdx] = useState(0)
   const { setCursorState } = useTransition()
 
   const count = images.length
 
-  // Measure container responsively
   useEffect(() => {
     const el = wrapRef.current
     if (!el) return undefined
@@ -42,7 +90,6 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
     return () => ro.disconnect()
   }, [])
 
-  // Reset cleanly if images change
   useEffect(() => {
     animTweenRef.current?.kill()
     offsetRef.current = 0
@@ -83,7 +130,6 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
     [animateTo, count],
   )
 
-  // Signature reference cadence: brief rest -> fluid liquid glide -> brief rest
   useEffect(() => {
     if (count <= 1) return undefined
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -98,7 +144,6 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
     return () => window.clearInterval(timer)
   }, [count, stepBy])
 
-  // Cleanup tween on unmount
   useEffect(() => () => animTweenRef.current?.kill(), [])
 
   if (count === 0) return null
@@ -106,12 +151,9 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
   const { width: W, height: H } = size
   const padY = Math.round(H * 0.12)
   const cardH = H - padY * 2
-  const cardW = Math.round(Math.min(cardH * 1.06, W * 0.42))
-  const spacing = Math.round(Math.max(cardW * 1.34, W * 0.45))
-  const cornerR = Math.round(Math.min(cardW, cardH) * 0.31)
-  const bleed = 48 // extra photo bleed so liquid meniscus flares fill with crisp photo pixels
+  const cardW = Math.round(Math.min(cardH * 1.08, W * 0.44))
+  const spacing = Math.round(Math.max(cardW * 1.32, W * 0.45))
 
-  // Drag / swipe handlers
   const onPointerDown = (e) => {
     if (count <= 1) return
     animTweenRef.current?.kill()
@@ -144,41 +186,49 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
     }
   }
 
-  // Render 5 virtual slots around current offset: -2, -1, 0, +1, +2
   const baseSlot = Math.floor(renderOffset)
-  const slots = [-2, -1, 0, 1, 2].map((delta) => {
-    const slotIndex = baseSlot + delta
-    const imageIndex = mod(slotIndex, count)
-    const rel = slotIndex - renderOffset // 0 = dead center, -1 = left edge, +1 = right edge
-    const cx = W / 2 + rel * spacing
-    const x = cx - cardW / 2
-    const rightEdge = cx + cardW / 2
+  const slots = [-2, -1, 0, 1, 2]
+    .map((delta) => {
+      const slotIndex = baseSlot + delta
+      const imageIndex = mod(slotIndex, count)
+      const rel = slotIndex - renderOffset
+      const cx = W / 2 + rel * spacing
+      const x = cx - cardW / 2
+      const rightEdge = cx + cardW / 2
 
-    // Proximity to left/right walls (0 when centered, 1 when merging into the wall)
-    const leftEdgeProx = clamp(1 - (x - 8) / 76, 0, 1)
-    const rightEdgeProx = clamp(1 - (W - 8 - rightEdge) / 76, 0, 1)
-    const edgeProx = Math.max(leftEdgeProx, rightEdgeProx)
+      // Liquid flare factor only activates smoothly near the left/right edges
+      const fl = smoothstep(82, -10, x)
+      const fr = smoothstep(W - 82, W + 10, rightEdge)
+      const edgeProx = Math.max(fl, fr)
 
-    // Subtle organic liquid stretch horizontally as card pulls into/out of the edge
-    const stretchX = 1 + edgeProx * 0.08
-    const visualW = cardW * stretchX
-    const visualX = cx - visualW / 2
+      const stretchX = 1 + edgeProx * 0.06
+      const visualW = cardW * stretchX
+      const visualX = cx - visualW / 2
 
-    return {
-      slotKey: slotIndex,
-      imageIndex,
-      src: images[imageIndex],
-      rel,
-      cx,
-      x: visualX,
-      w: visualW,
-      leftEdgeProx,
-      rightEdgeProx,
-      visible: visualX + visualW > -60 && visualX < W + 60,
-    }
-  })
+      const pathD = buildLiquidRectPath({
+        x: visualX,
+        w: visualW,
+        H,
+        padY,
+        W,
+        fl,
+        fr,
+      })
 
-  const filterId = `liquid-goo-${uid}`
+      if (!pathD) return null
+
+      return {
+        slotKey: slotIndex,
+        imageIndex,
+        src: images[imageIndex],
+        rel,
+        x: visualX,
+        w: visualW,
+        pathD,
+        isCenter: Math.abs(rel) < 0.35,
+      }
+    })
+    .filter(Boolean)
 
   return (
     <div className="mt-8 border-t border-[var(--line-light)] pt-6">
@@ -220,7 +270,7 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
         )}
       </div>
 
-      {/* Horizontal Liquid-Edge Showcase Stage */}
+      {/* Transparent Horizontal Liquid-Edge Stage (sharp edges, zero rounded frame) */}
       <div
         ref={wrapRef}
         onMouseEnter={() => {
@@ -235,150 +285,91 @@ export function LiquidVisualCarousel({ images = [], title = '', onSelect }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative h-[228px] w-full select-none overflow-hidden rounded-2xl bg-[#0B0A0F] touch-pan-y sm:h-[256px]"
+        className="relative h-[220px] w-full select-none overflow-hidden bg-transparent touch-pan-y sm:h-[248px]"
         role="region"
         aria-label={`${title} selected visuals horizontal liquid carousel`}
       >
-        {/* SVG Gooey-Edge Masked Horizontal Track */}
         <svg
           width={W}
           height={H}
           viewBox={`0 0 ${W} ${H}`}
-          className="relative z-10 block h-full w-full"
+          className="block h-full w-full"
         >
           <defs>
-            <filter
-              id={filterId}
-              filterUnits="userSpaceOnUse"
-              colorInterpolationFilters="sRGB"
-              x={-80}
-              y={-60}
-              width={W + 160}
-              height={H + 120}
-            >
-              <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="blur" />
-              <feColorMatrix
-                in="blur"
-                mode="matrix"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12"
-                result="goo"
-              />
-            </filter>
-
             {slots.map((slot) => {
-              if (!slot.visible) return null
-              const maskId = `liquid-slot-${uid}-${slot.slotKey + 10000}`
+              const clipId = `liquid-clip-${uid}-${slot.slotKey + 10000}`
               return (
-                <mask
-                  key={maskId}
-                  id={maskId}
-                  maskUnits="userSpaceOnUse"
-                  x={-80}
-                  y={-60}
-                  width={W + 160}
-                  height={H + 120}
-                >
-                  <rect x={-80} y={-60} width={W + 160} height={H + 120} fill="black" />
-                  <g filter={`url(#${filterId})`}>
-                    {/* Left liquid edge wall anchor — fuses with card into concave liquid meniscus */}
-                    {slot.leftEdgeProx > 0.01 && (
-                      <rect
-                        x={-56}
-                        y={-40}
-                        width={62}
-                        height={H + 80}
-                        fill="white"
-                        fillOpacity={slot.leftEdgeProx}
-                      />
-                    )}
-                    {/* Right liquid edge wall anchor — fuses with card into concave liquid meniscus */}
-                    {slot.rightEdgeProx > 0.01 && (
-                      <rect
-                        x={W - 6}
-                        y={-40}
-                        width={62}
-                        height={H + 80}
-                        fill="white"
-                        fillOpacity={slot.rightEdgeProx}
-                      />
-                    )}
-                    {/* Center pill / squircle card mask */}
-                    <rect
-                      x={slot.x}
-                      y={padY}
-                      width={slot.w}
-                      height={cardH}
-                      rx={cornerR}
-                      ry={cornerR}
-                      fill="white"
-                    />
-                  </g>
-                </mask>
+                <clipPath key={clipId} id={clipId}>
+                  <path d={slot.pathD} />
+                </clipPath>
               )
             })}
           </defs>
 
           {slots.map((slot) => {
-            if (!slot.visible) return null
-            const maskId = `liquid-slot-${uid}-${slot.slotKey + 10000}`
-            const isCenter = Math.abs(slot.rel) < 0.35
-
+            const clipId = `liquid-clip-${uid}-${slot.slotKey + 10000}`
             return (
               <g
                 key={slot.slotKey}
-                mask={`url(#${maskId})`}
                 className="cursor-pointer"
                 onClick={() => {
                   if (dragRef.current.moved) return
-                  if (isCenter) {
+                  if (slot.isCenter) {
                     onSelect?.(slot.imageIndex)
                   } else {
                     animateTo(slot.slotKey)
                   }
                 }}
               >
-                {/* Crisp unfiltered artwork extending into the liquid flare zone */}
-                <image
-                  href={slot.src}
-                  x={slot.x - bleed}
-                  y={0}
-                  width={slot.w + bleed * 2}
-                  height={H}
-                  preserveAspectRatio="xMidYMid slice"
-                />
-                {/* Subtle depth shade on side-edge visuals to spotlight center item */}
-                {!isCenter && (
-                  <rect
-                    x={slot.x - bleed}
+                <g clipPath={`url(#${clipId})`}>
+                  <image
+                    href={slot.src}
+                    x={slot.x - 12}
                     y={0}
-                    width={slot.w + bleed * 2}
+                    width={slot.w + 24}
                     height={H}
-                    fill="#0B0A0F"
-                    fillOpacity={clamp(Math.abs(slot.rel) * 0.24, 0, 0.28)}
+                    preserveAspectRatio="xMidYMid slice"
                   />
-                )}
+                </g>
+                {/* Crisp subtle hairline following the exact liquid curve */}
+                <path
+                  d={slot.pathD}
+                  fill="none"
+                  stroke="rgba(23, 21, 29, 0.12)"
+                  strokeWidth="1"
+                />
               </g>
             )
           })}
         </svg>
-
-        {/* Subtle bottom pagination dots */}
-        {count > 1 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-2.5 z-20 flex items-center justify-center gap-1.5">
-            {images.map((src, i) => {
-              const active = i === activeIdx
-              return (
-                <span
-                  key={`${src}-${i}`}
-                  className={`h-1 rounded-full transition-all duration-300 ${
-                    active ? 'w-5 bg-[#7976EB]' : 'w-1.5 bg-white/30'
-                  }`}
-                />
-              )
-            })}
-          </div>
-        )}
       </div>
+
+      {/* Subtle pagination indicator below the transparent stage */}
+      {count > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-1.5">
+          {images.map((src, i) => {
+            const active = i === activeIdx
+            return (
+              <button
+                key={`${src}-${i}`}
+                type="button"
+                aria-label={`Show visual ${i + 1}`}
+                onClick={() => {
+                  const currentBase = Math.round(offsetRef.current)
+                  const currentMod = mod(currentBase, count)
+                  let diff = i - currentMod
+                  if (diff > count / 2) diff -= count
+                  if (diff < -count / 2) diff += count
+                  animateTo(currentBase + diff)
+                }}
+                className={`h-1 transition-all duration-300 ${
+                  active ? 'w-6 bg-[#2824DC]' : 'w-2 bg-[#17151D]/15 hover:bg-[#17151D]/35'
+                }`}
+              />
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
